@@ -77,5 +77,9 @@
     "title": "更多探索",
     "devQuiz": "开发者测验",
     "typingSpeed": "打字速度"
+  },
+  "head": {
+    "title": "Word Guess | DopaBrain",
+    "description": "每天猜测一个5字母的英文单词，6次尝试机会。提高你的词汇量。"
   }
 }

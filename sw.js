@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'word-guess-';
-const CACHE_NAME = 'word-guess-v7-brain-theme';
+const CACHE_NAME = 'word-guess-v8-brain-theme';
 const APP_PATH = new URL('./', self.location.href).pathname;
 const ASSETS_TO_CACHE = [
     './', './index.html', './manifest.json', './css/style.css', './js/app.js',

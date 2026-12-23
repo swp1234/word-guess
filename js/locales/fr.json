@@ -77,5 +77,9 @@
     "title": "Plus à explorer",
     "devQuiz": "Quiz développeur",
     "typingSpeed": "Vitesse de frappe"
+  },
+  "head": {
+    "title": "Word Guess | DopaBrain",
+    "description": "Jeu quotidien de devinette de mots. Devinez le mot de 5 lettres en 6 tentatives et améliorez votre vocabulaire."
   }
 }

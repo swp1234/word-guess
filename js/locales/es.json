@@ -77,5 +77,9 @@
     "title": "Más por explorar",
     "devQuiz": "Quiz de desarrollo",
     "typingSpeed": "Velocidad de escritura"
+  },
+  "head": {
+    "title": "Word Guess | DopaBrain",
+    "description": "Juego diario de adivinanza de palabras. Adivina la palabra de 5 letras en 6 intentos y mejora tu vocabulario."
   }
 }

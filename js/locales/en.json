@@ -77,5 +77,9 @@
     "title": "More to Explore",
     "devQuiz": "Dev Quiz",
     "typingSpeed": "Typing Speed"
+  },
+  "head": {
+    "title": "Word Guess - Free Daily 5-Letter Word Puzzle | DopaBrain",
+    "description": "Daily word puzzle game in 6 attempts. Guess the 5-letter word and improve your vocabulary."
   }
 }

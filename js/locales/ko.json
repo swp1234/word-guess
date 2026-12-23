@@ -3,7 +3,7 @@
     "description": "매일 새로운 단어를 맞추는 5글자 영어 단어 맞추기 게임입니다. 6번의 기회로 단어를 맞춰보세요."
   },
   "app": {
-    "title": "Word Guess"
+    "title": "영어 단어 맞히기"
   },
   "game": {
     "daily": "일일",
@@ -77,5 +77,9 @@
     "title": "더 많은 콘텐츠",
     "devQuiz": "개발자 퀴즈",
     "typingSpeed": "타이핑 속도"
+  },
+  "head": {
+    "title": "영어 단어 맞히기 | DopaBrain",
+    "description": "매일 새로운 단어를 맞추는 5글자 영어 단어 맞추기 게임입니다. 6번의 기회로 단어를 맞춰보세요."
   }
 }
