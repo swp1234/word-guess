@@ -1099,3 +1099,5 @@ body.no-animations * {
     animation: none !important;
     transition: none !important;
 }
+
+[data-domain="brain"] :is(.mode-btn.active, .diff-btn.active) { background: var(--t-accent) !important; color: var(--t-on-accent) !important; }

@@ -1105,7 +1105,7 @@ function init() {
         btn.addEventListener('click', () => setDifficulty(btn.dataset.difficulty));
     });
 
-    const theme = localStorage.getItem('wordguess-theme') || 'dark';
+    const theme = localStorage.getItem('wordguess-theme') || 'light';
     document.documentElement.setAttribute('data-theme', theme);
     if (theme === 'light') {
         document.body.classList.add('light-mode');
