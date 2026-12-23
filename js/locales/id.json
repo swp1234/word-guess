@@ -88,5 +88,11 @@
   },
   "a11y": {
     "skip": "Langsung ke konten"
+  },
+  "help": {
+    "title": "Cara menebak kata",
+    "p1": "Ketik kata bahasa Inggris sesuai jumlah kotak. Hijau berarti huruf dan posisinya benar, kuning berarti huruf ada tetapi di posisi lain, dan abu-abu berarti huruf tidak ada. Mudah memakai 4–5 huruf dan 8 percobaan, Normal 5–6 dan 6, Sulit 6–7 dan 5, Ahli 7–8 dan 4.",
+    "p2": "Mulailah dengan kata berisi huruf umum seperti A, E, R, S, dan T, lalu coba kata yang menguji huruf baru. Pindahkan huruf kuning ke posisi lain pada tebakan berikutnya, jangan diulang di tempat sama.",
+    "p3": "Mode Harian memberi satu teka-teki per hari; Latihan bisa dimainkan sesuka Anda. Mode Sulit mewajibkan huruf yang sudah ditemukan dipakai. Perhatikan huruf ganda karena mudah terlewat."
   }
 }

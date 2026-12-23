@@ -88,5 +88,11 @@
   },
   "a11y": {
     "skip": "Skip to content"
+  },
+  "help": {
+    "title": "How to solve the word",
+    "p1": "Type an English word of the length shown. Green means the letter is in the right place, yellow means it is in the word but somewhere else, and gray means it is not in the word. Easy uses 4–5 letters and 8 tries, Normal 5–6 and 6, Hard 6–7 and 5, Expert 7–8 and 4.",
+    "p2": "Open with a word that uses common letters such as A, E, R, S and T, then follow with one that tests new letters. Move every yellow letter to a different spot on the next guess instead of repeating it.",
+    "p3": "Daily gives you one puzzle a day; Practice lets you play as often as you like. Hard Mode makes you use the letters you have already found. Watch for repeated letters, which are easy to miss."
   }
 }

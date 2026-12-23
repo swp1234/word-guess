@@ -88,5 +88,11 @@
   },
   "a11y": {
     "skip": "Saltar al contenido"
+  },
+  "help": {
+    "title": "Cómo acertar la palabra",
+    "p1": "Escribe una palabra inglesa de la longitud indicada. Verde: la letra está en su sitio. Amarillo: está en la palabra, pero en otro lugar. Gris: no está. Fácil usa 4–5 letras y 8 intentos; normal, 5–6 y 6; difícil, 6–7 y 5; experto, 7–8 y 4.",
+    "p2": "Empieza con una palabra de letras comunes como A, E, R, S y T, y sigue con otra que pruebe letras nuevas. Cambia de sitio cada letra amarilla en el siguiente intento en vez de repetirla.",
+    "p3": "El modo diario ofrece un reto al día; en práctica juegas cuanto quieras. El modo difícil obliga a usar las letras ya descubiertas. Atención a las letras repetidas: es fácil pasarlas por alto."
   }
 }

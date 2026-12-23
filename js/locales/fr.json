@@ -88,5 +88,11 @@
   },
   "a11y": {
     "skip": "Aller au contenu"
+  },
+  "help": {
+    "title": "Comment trouver le mot",
+    "p1": "Saisissez un mot anglais de la longueur affichée. Vert : la lettre est bien placée. Jaune : elle est dans le mot, mais ailleurs. Gris : elle n’y est pas. Facile : 4–5 lettres et 8 essais ; normal : 5–6 et 6 ; difficile : 6–7 et 5 ; expert : 7–8 et 4.",
+    "p2": "Commencez par un mot aux lettres fréquentes comme A, E, R, S et T, puis testez de nouvelles lettres. Déplacez chaque lettre jaune à l’essai suivant au lieu de la répéter au même endroit.",
+    "p3": "Le mode quotidien propose une énigme par jour ; l’entraînement se joue à volonté. Le mode difficile impose les lettres déjà trouvées. Attention aux lettres doubles, faciles à oublier."
   }
 }

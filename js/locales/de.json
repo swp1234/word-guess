@@ -88,5 +88,11 @@
   },
   "a11y": {
     "skip": "Zum Inhalt springen"
+  },
+  "help": {
+    "title": "So findest du das Wort",
+    "p1": "Gib ein englisches Wort in der angezeigten Länge ein. Grün heißt: richtiger Buchstabe am richtigen Platz. Gelb heißt: im Wort, aber woanders. Grau heißt: nicht im Wort. Leicht hat 4–5 Buchstaben und 8 Versuche, Normal 5–6 und 6, Schwer 6–7 und 5, Experte 7–8 und 4.",
+    "p2": "Starte mit häufigen Buchstaben wie A, E, R, S und T und prüfe danach neue. Setze einen gelben Buchstaben beim nächsten Versuch an eine andere Stelle, statt ihn zu wiederholen.",
+    "p3": "Im Tagesmodus gibt es ein Rätsel pro Tag, im Übungsmodus beliebig viele. Der schwere Modus verlangt, gefundene Buchstaben zu verwenden. Achte auf doppelte Buchstaben, sie werden leicht übersehen."
   }
 }

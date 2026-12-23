@@ -88,5 +88,11 @@
   },
   "a11y": {
     "skip": "Pular para o conteúdo"
+  },
+  "help": {
+    "title": "Como acertar a palavra",
+    "p1": "Digite uma palavra inglesa do tamanho mostrado. Verde: a letra está no lugar certo. Amarelo: está na palavra, mas em outra posição. Cinza: não está. O fácil usa 4–5 letras e 8 tentativas; o normal, 5–6 e 6; o difícil, 6–7 e 5; o especialista, 7–8 e 4.",
+    "p2": "Comece com uma palavra de letras comuns, como A, E, R, S e T, e depois teste letras novas. Mude a letra amarela de lugar na próxima tentativa em vez de repeti-la.",
+    "p3": "O modo diário traz um desafio por dia; no treino, jogue quanto quiser. O modo difícil exige usar as letras já descobertas. Cuidado com letras repetidas, que são fáceis de esquecer."
   }
 }

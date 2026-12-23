@@ -14,22 +14,11 @@
     <meta property="og:type" content="game">
     <meta property="og:url" content="https://dopabrain.com/word-guess/">
     <link rel="canonical" href="https://dopabrain.com/word-guess/">
-    <link rel="alternate" hreflang="ko" href="https://dopabrain.com/word-guess/?lang=ko">
-    <link rel="alternate" hreflang="en" href="https://dopabrain.com/word-guess/?lang=en">
-    <link rel="alternate" hreflang="zh" href="https://dopabrain.com/word-guess/?lang=zh">
-    <link rel="alternate" hreflang="hi" href="https://dopabrain.com/word-guess/?lang=hi">
-    <link rel="alternate" hreflang="ru" href="https://dopabrain.com/word-guess/?lang=ru">
-    <link rel="alternate" hreflang="ja" href="https://dopabrain.com/word-guess/?lang=ja">
-    <link rel="alternate" hreflang="es" href="https://dopabrain.com/word-guess/?lang=es">
-    <link rel="alternate" hreflang="pt" href="https://dopabrain.com/word-guess/?lang=pt">
-    <link rel="alternate" hreflang="id" href="https://dopabrain.com/word-guess/?lang=id">
-    <link rel="alternate" hreflang="tr" href="https://dopabrain.com/word-guess/?lang=tr">
-    <link rel="alternate" hreflang="de" href="https://dopabrain.com/word-guess/?lang=de">
-    <link rel="alternate" hreflang="fr" href="https://dopabrain.com/word-guess/?lang=fr">
-    <link rel="alternate" hreflang="x-default" href="https://dopabrain.com/word-guess/">
+<link rel="alternate" hreflang="en" href="https://dopabrain.com/word-guess/">
+<link rel="alternate" hreflang="x-default" href="https://dopabrain.com/word-guess/">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Word Guess - Free Daily Word Puzzle">
-    <meta name="twitter:description" data-i18n="meta.description" content="Daily word puzzle game">
+    <meta name="twitter:description" data-i18n="meta.description" content="Daily word puzzle game in 6 attempts. Guess the 5-letter word and improve your vocabulary.">
     <meta name="twitter:image" content="https://dopabrain.com/portal/img/og/word-guess.png">
 
     <script type="application/ld+json">
@@ -76,6 +65,7 @@
   <link rel="stylesheet" id="dopabrain-theme-d-css" href="/portal/css/theme-d.css?v=20261223c">
   <link rel="stylesheet" id="dopabrain-domains-css" href="/portal/css/domains.css?v=20261224">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@700&family=Jua&family=Nanum+Myeongjo:wght@800&family=Gowun+Dodum&display=swap" media="print" onload="this.media='all'">
+<style>.db-help{max-width:640px;margin:32px auto;padding:0 16px;text-align:left;line-height:1.7;font-size:15px;color:inherit}.db-help h2{font-size:18px;line-height:1.4;margin:0 0 8px;color:inherit}.db-help p{margin:0 0 12px;color:inherit}</style>
 </head>
 <body data-ad-serving="suspended-invalid-traffic-2026-09-03">
     <div class="app-loader" id="app-loader">
@@ -287,13 +277,14 @@
 
         <!-- Hint System -->
         <div id="hint-container" class="hint-container">
-            <button id="hint-btn" class="btn btn-secondary hint-btn" data-i18n="buttons.hint">Use Hint</button>
+            <button id="hint-btn" class="btn btn-secondary hint-btn" data-i18n="buttons.hint">Hint</button>
             <div id="hint-text" class="hint-text hidden"></div>
         </div>
 
         <!-- Error Message -->
         <div id="error-message" class="error-message hidden"></div>
-    </main>
+    </main><section class="db-help" aria-labelledby="help-title"><h2 id="help-title" data-i18n="help.title">How to solve the word</h2><p data-i18n="help.p1">Type an English word of the length shown. Green means the letter is in the right place, yellow means it is in the word but somewhere else, and gray means it is not in the word. Easy uses 4–5 letters and 8 tries, Normal 5–6 and 6, Hard 6–7 and 5, Expert 7–8 and 4.</p><p data-i18n="help.p2">Open with a word that uses common letters such as A, E, R, S and T, then follow with one that tests new letters. Move every yellow letter to a different spot on the next guess instead of repeating it.</p><p data-i18n="help.p3">Daily gives you one puzzle a day; Practice lets you play as often as you like. Hard Mode makes you use the letters you have already found. Watch for repeated letters, which are easy to miss.</p></section>
+
 
     <!-- Service Worker Registration -->
     <script>

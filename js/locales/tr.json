@@ -88,5 +88,11 @@
   },
   "a11y": {
     "skip": "İçeriğe geç"
+  },
+  "help": {
+    "title": "Kelimeyi bulma yolları",
+    "p1": "Gösterilen uzunlukta bir İngilizce kelime yazın. Yeşil, harfin doğru yerde olduğunu; sarı, kelimede olup başka yerde durduğunu; gri ise kelimede olmadığını gösterir. Kolayda 4–5 harf ve 8 deneme, normalde 5–6 ve 6, zorda 6–7 ve 5, uzmanda 7–8 ve 4 vardır.",
+    "p2": "A, E, R, S ve T gibi sık harfler içeren bir kelimeyle başlayın, sonra yeni harfleri deneyin. Sarı harfi aynı yerde tekrarlamak yerine sonraki tahminde başka yere taşıyın.",
+    "p3": "Günlük modda her gün bir bulmaca vardır; alıştırmada istediğiniz kadar oynarsınız. Zor mod, bulduğunuz harfleri kullanmanızı ister. Tekrarlanan harflere dikkat edin, kolayca gözden kaçar."
   }
 }
