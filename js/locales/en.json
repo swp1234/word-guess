@@ -44,7 +44,11 @@
     "correct": "is correct!",
     "answer": "The answer was",
     "nextDaily": "Next daily puzzle",
-    "copiedToClipboard": "Copied to clipboard!"
+    "copiedToClipboard": "Copied to clipboard!",
+    "score": "Score",
+    "firstGuess": "First guess",
+    "totalScore": "Total score",
+    "newBest": "New best!"
   },
   "errors": {
     "wordTooShort": "Word must be 5 letters",
@@ -81,5 +85,8 @@
   "head": {
     "title": "Word Guess - Free Daily 5-Letter Word Puzzle | DopaBrain",
     "description": "Daily word puzzle game in 6 attempts. Guess the 5-letter word and improve your vocabulary."
+  },
+  "a11y": {
+    "skip": "Skip to content"
   }
 }

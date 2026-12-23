@@ -44,7 +44,11 @@
     "correct": "ist korrekt!",
     "answer": "Die Antwort war",
     "nextDaily": "Nächstes tägliches Rätsel",
-    "copiedToClipboard": "In Zwischenablage kopiert"
+    "copiedToClipboard": "In Zwischenablage kopiert",
+    "score": "Punkte",
+    "firstGuess": "Erster Versuch",
+    "totalScore": "Gesamtpunkte",
+    "newBest": "Neuer Rekord!"
   },
   "errors": {
     "wordTooShort": "Wort muss 5 Buchstaben sein",
@@ -81,5 +85,8 @@
   "head": {
     "title": "Word Guess | DopaBrain",
     "description": "Tägliches Wortratespiel. Erraten Sie das 5-buchstabige Wort in 6 Versuchen und verbessern Sie Ihren Wortschatz."
+  },
+  "a11y": {
+    "skip": "Zum Inhalt springen"
   }
 }

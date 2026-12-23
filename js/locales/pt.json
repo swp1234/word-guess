@@ -44,7 +44,11 @@
     "correct": "está correto!",
     "answer": "A resposta foi",
     "nextDaily": "Próximo quebra-cabeça diário",
-    "copiedToClipboard": "Copiado para a área de transferência"
+    "copiedToClipboard": "Copiado para a área de transferência",
+    "score": "Pontos",
+    "firstGuess": "Primeira tentativa",
+    "totalScore": "Pontuação total",
+    "newBest": "Novo recorde!"
   },
   "errors": {
     "wordTooShort": "A palavra deve ter 5 letras",
@@ -81,5 +85,8 @@
   "head": {
     "title": "Word Guess | DopaBrain",
     "description": "Jogo diário de adivinhação de palavras. Adivinhe a palavra de 5 letras em 6 tentativas e melhore seu vocabulário."
+  },
+  "a11y": {
+    "skip": "Pular para o conteúdo"
   }
 }

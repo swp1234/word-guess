@@ -86,7 +86,7 @@ function showNewBest() {
         el.style.cssText = 'position:fixed;top:20%;left:50%;transform:translate(-50%,-50%) scale(0);font-family:var(--heading,"Syne",sans-serif);font-size:32px;font-weight:800;color:#fbbf24;text-shadow:0 0 30px rgba(251,191,36,0.6);pointer-events:none;z-index:200;transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),opacity 0.4s;opacity:0;white-space:nowrap;';
         document.body.appendChild(el);
     }
-    el.textContent = 'NEW BEST!';
+    el.textContent = i18n.t('result.newBest');
     el.style.transform = 'translate(-50%,-50%) scale(1.2)';
     el.style.opacity = '1';
     setTimeout(() => {
@@ -667,14 +667,14 @@ function showResultModal(won) {
         const ratingEmoji = accuracy >= 80 ? '🎯' : accuracy >= 50 ? '👍' : accuracy >= 20 ? '🤔' : '🎲';
         firstGuessRating = `
         <div class="result-stat">
-            <span class="result-stat-label">${ratingEmoji} First Guess</span>
+            <span class="result-stat-label">${ratingEmoji} ${i18n.t('result.firstGuess')}</span>
             <span class="result-stat-value">${accuracy}%</span>
         </div>`;
     }
 
     const scoreHtml = won && gameState.roundScore ? `
         <div class="result-stat">
-            <span class="result-stat-label">Score</span>
+            <span class="result-stat-label">${i18n.t('result.score')}</span>
             <span class="result-stat-value" style="color:var(--color-correct);font-weight:700">+${gameState.roundScore}</span>
         </div>` : '';
 
@@ -694,7 +694,7 @@ function showResultModal(won) {
             <span class="result-stat-value">${gameState.stats.played > 0 ? Math.round(gameState.stats.wins / gameState.stats.played * 100) : 0}%</span>
         </div>
         <div class="result-stat">
-            <span class="result-stat-label">Total Score</span>
+            <span class="result-stat-label">${i18n.t('result.totalScore')}</span>
             <span class="result-stat-value">${gameState.stats.totalScore || 0}</span>
         </div>
     `;

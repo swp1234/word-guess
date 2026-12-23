@@ -44,7 +44,11 @@
     "correct": "정답입니다!",
     "answer": "정답",
     "nextDaily": "다음 일일 퍼즐",
-    "copiedToClipboard": "클립보드에 복사되었습니다"
+    "copiedToClipboard": "클립보드에 복사되었습니다",
+    "score": "점수",
+    "firstGuess": "첫 추측",
+    "totalScore": "총점",
+    "newBest": "최고 기록!"
   },
   "errors": {
     "wordTooShort": "5글자를 입력하세요",
@@ -81,5 +85,8 @@
   "head": {
     "title": "영어 단어 맞히기 | DopaBrain",
     "description": "매일 새로운 단어를 맞추는 5글자 영어 단어 맞추기 게임입니다. 6번의 기회로 단어를 맞춰보세요."
+  },
+  "a11y": {
+    "skip": "본문으로 건너뛰기"
   }
 }

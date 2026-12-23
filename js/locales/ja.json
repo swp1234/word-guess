@@ -44,7 +44,11 @@
     "correct": "正解です！",
     "answer": "正解は",
     "nextDaily": "次の日替わりパズル",
-    "copiedToClipboard": "クリップボードにコピーしました"
+    "copiedToClipboard": "クリップボードにコピーしました",
+    "score": "スコア",
+    "firstGuess": "最初の推測",
+    "totalScore": "合計スコア",
+    "newBest": "自己ベスト！"
   },
   "errors": {
     "wordTooShort": "5文字を入力してください",
@@ -81,5 +85,8 @@
   "head": {
     "title": "Word Guess | DopaBrain",
     "description": "毎日新しい5文字の英単語を当てるゲームです。6回の試行で単語を当ててください。"
+  },
+  "a11y": {
+    "skip": "コンテンツへスキップ"
   }
 }

@@ -44,7 +44,11 @@
     "correct": "doğru!",
     "answer": "Cevap",
     "nextDaily": "Sonraki günlük bulmaca",
-    "copiedToClipboard": "Panoya kopyalandı"
+    "copiedToClipboard": "Panoya kopyalandı",
+    "score": "Puan",
+    "firstGuess": "İlk tahmin",
+    "totalScore": "Toplam puan",
+    "newBest": "Yeni rekor!"
   },
   "errors": {
     "wordTooShort": "Kelime 5 harf olmalıdır",
@@ -81,5 +85,8 @@
   "head": {
     "title": "Word Guess | DopaBrain",
     "description": "Günlük kelime tahmin oyunu. 6 denemede 5 harfli kelimeyi tahmin et ve kelime dağarcığını geliştir."
+  },
+  "a11y": {
+    "skip": "İçeriğe geç"
   }
 }

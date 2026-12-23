@@ -44,7 +44,11 @@
     "correct": "adalah benar!",
     "answer": "Jawabannya adalah",
     "nextDaily": "Teka-teki harian berikutnya",
-    "copiedToClipboard": "Disalin ke papan klip"
+    "copiedToClipboard": "Disalin ke papan klip",
+    "score": "Skor",
+    "firstGuess": "Tebakan pertama",
+    "totalScore": "Total skor",
+    "newBest": "Rekor baru!"
   },
   "errors": {
     "wordTooShort": "Kata harus 5 huruf",
@@ -81,5 +85,8 @@
   "head": {
     "title": "Word Guess | DopaBrain",
     "description": "Permainan teka-teki kata harian. Tebak kata 5 huruf dalam 6 percobaan dan tingkatkan kosa kata Anda."
+  },
+  "a11y": {
+    "skip": "Langsung ke konten"
   }
 }

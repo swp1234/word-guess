@@ -44,7 +44,11 @@
     "correct": "est correct!",
     "answer": "La réponse était",
     "nextDaily": "Prochaine énigme quotidienne",
-    "copiedToClipboard": "Copié dans le presse-papiers"
+    "copiedToClipboard": "Copié dans le presse-papiers",
+    "score": "Score",
+    "firstGuess": "Premier essai",
+    "totalScore": "Score total",
+    "newBest": "Nouveau record !"
   },
   "errors": {
     "wordTooShort": "Le mot doit avoir 5 lettres",
@@ -81,5 +85,8 @@
   "head": {
     "title": "Word Guess | DopaBrain",
     "description": "Jeu quotidien de devinette de mots. Devinez le mot de 5 lettres en 6 tentatives et améliorez votre vocabulaire."
+  },
+  "a11y": {
+    "skip": "Aller au contenu"
   }
 }

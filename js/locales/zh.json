@@ -44,7 +44,11 @@
     "correct": "正确！",
     "answer": "答案是",
     "nextDaily": "下一个每日拼图",
-    "copiedToClipboard": "已复制到剪贴板"
+    "copiedToClipboard": "已复制到剪贴板",
+    "score": "得分",
+    "firstGuess": "首次猜测",
+    "totalScore": "总分",
+    "newBest": "新纪录！"
   },
   "errors": {
     "wordTooShort": "请输入5个字母",
@@ -81,5 +85,8 @@
   "head": {
     "title": "Word Guess | DopaBrain",
     "description": "每天猜测一个5字母的英文单词，6次尝试机会。提高你的词汇量。"
+  },
+  "a11y": {
+    "skip": "跳到内容"
   }
 }
