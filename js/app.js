@@ -19,12 +19,16 @@
   const saved = { mode: "daily", games: {}, book: [], streak: { day: 0, count: 0 }, ...load() };
   const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (_) { /* storage is off */ } };
 
-  // A new daily word at local midnight; 37 steps through the list visits every word before one repeats.
+  // A new daily word at local midnight; 41 steps through the list visits every word before one repeats.
   const today = () => { const now = new Date(); return Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 0, 1)) / 86400000); };
   const listOf = length => WORDS.filter(word => word.length === length);
-  // Words that sound the same in most languages would give the daily word away with the clue.
+  // Words spelled the same in the visitor's language would give the daily word away with the clue.
   const SAME = ["pizza", "panda", "robot", "hotel", "piano"];
-  function dailyWord() { const list = listOf(5).filter(word => !SAME.includes(word)); return list[today() * 37 % list.length]; }
+  const SAME_IN = { pt: ["zebra"], id: ["lemon", "salad", "zebra"], tr: ["zebra"], de: ["tiger", "zebra", "party"], fr: ["table", "ocean", "photo", "train"] };
+  function dailyWord() {
+    const skip = [...SAME, ...(SAME_IN[i18n.currentLang] || [])], list = listOf(5).filter(word => !skip.includes(word));
+    return list[today() * 41 % list.length];
+  }
   function practiceWord(length, last) {
     const list = listOf(length).filter(word => word !== last), left = list.filter(word => !saved.book.includes(word));
     const pool = left.length ? left : list;
