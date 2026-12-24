@@ -1,98 +1,67 @@
 {
-  "meta": {
-    "description": "Günlük kelime tahmin oyunu. 6 denemede 5 harfli kelimeyi tahmin et ve kelime dağarcığını geliştir."
-  },
-  "app": {
-    "title": "Word Guess"
-  },
-  "game": {
-    "daily": "Günlük",
-    "practice": "Alıştırma",
-    "word": "Kelime"
-  },
-  "buttons": {
-    "hint": "İpucu",
-    "stats": "İstatistikler",
-    "about": "Hakkında",
-    "share": "Paylaş",
-    "playAgain": "Tekrar Oyna"
-  },
-  "keyboard": {
-    "backspace": "Geri",
-    "enter": "Giriş"
-  },
-  "settings": {
-    "title": "Ayarlar",
-    "hardMode": "Zor Mod",
-    "hardModeDesc": "İpuçları kullanılmalıdır (Daha Zorlayıcı)",
-    "sound": "Ses Efektleri",
-    "animations": "Animasyonlar"
-  },
-  "stats": {
-    "title": "İstatistikler",
-    "played": "Oynanılan",
-    "wins": "Kazanışlar",
-    "streak": "Seri",
-    "maxStreak": "En İyi",
-    "winRate": "Kazanma Oranı",
-    "distribution": "Deneme Dağılımı",
-    "attempts": "Denemeler"
-  },
-  "result": {
-    "won": "Kazandın!",
-    "lost": "Oyun Bitti",
-    "correct": "doğru!",
-    "answer": "Cevap",
-    "nextDaily": "Sonraki günlük bulmaca",
-    "copiedToClipboard": "Panoya kopyalandı",
-    "score": "Puan",
-    "firstGuess": "İlk tahmin",
-    "totalScore": "Toplam puan",
-    "newBest": "Yeni rekor!"
-  },
-  "errors": {
-    "wordTooShort": "Kelime 5 harf olmalıdır",
-    "wordNotInList": "Kelime listede yok",
-    "hardModeViolation": "Daha önce ortaya çıkan harfleri kullanmalısın"
-  },
-  "hints": {
-    "vowel": "Bu kelimede ünlü vardır",
-    "noVowel": "Bu kelimede ünlü yoktur",
-    "letterAt": "Konum"
-  },
-  "difficulty": {
-    "easy": "Kolay",
-    "normal": "Normal",
-    "hard": "Zor",
-    "expert": "Uzman"
-  },
-  "about": {
-    "title": "Word Guess Hakkında",
-    "description": "Word Guess, Wordle'den esinlenen günlük bir kelime tahmin oyunudur. 6 denemede 5 harfli kelimeyi tahmin et.",
-    "howToPlay": "Nasıl Oynanır",
-    "rule1": "Kelimeyi 6 denemede tahmin et",
-    "rule2": "Her tahmin geçerli bir 5 harfli kelime olmalıdır",
-    "rule3": "Her tahminden sonra kutucuklar renk değiştirir",
-    "rule4": "Yeşil: doğru konum",
-    "rule5": "Sarı: doğru harf, yanlış konum",
-    "rule6": "Gri: harf kelimede yok"
-  },
-  "related": {
-    "title": "Daha fazla keşfet",
-    "devQuiz": "Geliştirici Quizi",
-    "typingSpeed": "Yazma Hızı"
-  },
-  "head": {
-    "title": "Word Guess | DopaBrain",
-    "description": "Günlük kelime tahmin oyunu. 6 denemede 5 harfli kelimeyi tahmin et ve kelime dağarcığını geliştir."
-  },
-  "a11y": {
-    "skip": "İçeriğe geç"
-  },
-  "help": {
-    "title": "Kelimeyi bulma yolları",
-    "p1": "Gösterilen uzunlukta bir İngilizce kelime yazın. Yeşil, harfin doğru yerde olduğunu; sarı, kelimede olup başka yerde durduğunu; gri ise kelimede olmadığını gösterir. Kolayda 4–5 harf ve 8 deneme, normalde 5–6 ve 6, zorda 6–7 ve 5, uzmanda 7–8 ve 4 vardır.",
-    "p2": "A, E, R, S ve T gibi sık harfler içeren bir kelimeyle başlayın, sonra yeni harfleri deneyin. Sarı harfi aynı yerde tekrarlamak yerine sonraki tahminde başka yere taşıyın.",
-    "p3": "Günlük modda her gün bir bulmaca vardır; alıştırmada istediğiniz kadar oynarsınız. Zor mod, bulduğunuz harfleri kullanmanızı ister. Tekrarlanan harflere dikkat edin, kolayca gözden kaçar."
-  }
+ "meta": {
+  "title": "İngilizce Kelime Bulmaca | DopaBrain",
+  "description": "İngilizce kelimeleri bulun, anlamlarıyla birlikte biriktirin."
+ },
+ "app": {
+  "title": "İngilizce Kelime Bulmaca",
+  "lead": "Takılırsanız anlamına bakabilirsiniz.",
+  "daily": "Günün kelimesi",
+  "letters": "{n} harf",
+  "pick": "Kelime seçin"
+ },
+ "say": {
+  "colors": "Yeşil: yeri doğru. Sarı: başka yerde. Gri: kelimede yok.",
+  "clue": "Anlamını göster",
+  "letter": "Bir harf göster",
+  "clueIs": "Anlamı: {m}",
+  "letterIs": "{n}. harf: {l}",
+  "short": "{n} harf yazın.",
+  "unknown": "Bu kelime sözlükte yok."
+ },
+ "mark": {
+  "right": "yeri doğru",
+  "other": "başka yerde",
+  "none": "kelimede yok"
+ },
+ "key": {
+  "enter": "Enter",
+  "back": "Geri"
+ },
+ "end": {
+  "won": "{n} denemede buldunuz!",
+  "lost": "Az kaldı! Kelime buydu.",
+  "next": "Sonraki kelime",
+  "listen": "Dinle",
+  "tomorrow": "Günün kelimesi yarın değişir.",
+  "streak": "Üst üste {n} gün"
+ },
+ "book": {
+  "title": "Bulduğunuz kelimeler: {n}",
+  "saved": "Kelimeler yalnızca bu tarayıcıda kalır."
+ },
+ "share": {
+  "button": "Paylaş",
+  "copied": "Kopyalandı!",
+  "error": "Bağlantı kopyalanamadı. Adresi tarayıcıdan kopyalayın."
+ },
+ "related": {
+  "title": "Sırada bunlar var",
+  "animal": "Hayvan Kişilik Testi",
+  "animalLine": "İç hayvanınızı bulun",
+  "color": "Renk Hassasiyeti Testi",
+  "iq": "Hızlı IQ Testi",
+  "mines": "Mayın Tarlası"
+ },
+ "help": {
+  "title": "Kelimeyi bulma yolları",
+  "p1": "İngilizce bir kelime yazıp Enter’a basın. Renklere bakarak altı denemede bulun. Bulduğunuz kelimeler anlamlarıyla aşağıda birikir.",
+  "p2": "A, E, R, S ve T gibi sık harfler içeren bir kelimeyle başlayın, sonra yeni harfleri deneyin. Sarı harfi aynı yerde tekrarlamak yerine sonraki tahminde başka yere taşıyın."
+ },
+ "ui": {
+  "skip": "İçeriğe geç",
+  "theme": "Açık veya koyu yap",
+  "lang": "Dili değiştir",
+  "home": "DopaBrain Ana Sayfa"
+ }
 }

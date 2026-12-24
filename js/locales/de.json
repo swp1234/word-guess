@@ -1,98 +1,67 @@
 {
-  "meta": {
-    "description": "Tägliches Wortratespiel. Erraten Sie das 5-buchstabige Wort in 6 Versuchen und verbessern Sie Ihren Wortschatz."
-  },
-  "app": {
-    "title": "Word Guess"
-  },
-  "game": {
-    "daily": "Täglich",
-    "practice": "Üben",
-    "word": "Wort"
-  },
-  "buttons": {
-    "hint": "Hinweis",
-    "stats": "Statistiken",
-    "about": "Über",
-    "share": "Teilen",
-    "playAgain": "Nochmal Spielen"
-  },
-  "keyboard": {
-    "backspace": "Zurück",
-    "enter": "Eingeben"
-  },
-  "settings": {
-    "title": "Einstellungen",
-    "hardMode": "Schwieriger Modus",
-    "hardModeDesc": "Hinweise müssen verwendet werden (Anspruchsvoller)",
-    "sound": "Soundeffekte",
-    "animations": "Animationen"
-  },
-  "stats": {
-    "title": "Statistiken",
-    "played": "Gespielt",
-    "wins": "Siege",
-    "streak": "Serie",
-    "maxStreak": "Beste",
-    "winRate": "Gewinnquote",
-    "distribution": "Versuchsverteilung",
-    "attempts": "Versuche"
-  },
-  "result": {
-    "won": "Du hast gewonnen!",
-    "lost": "Spielende",
-    "correct": "ist korrekt!",
-    "answer": "Die Antwort war",
-    "nextDaily": "Nächstes tägliches Rätsel",
-    "copiedToClipboard": "In Zwischenablage kopiert",
-    "score": "Punkte",
-    "firstGuess": "Erster Versuch",
-    "totalScore": "Gesamtpunkte",
-    "newBest": "Neuer Rekord!"
-  },
-  "errors": {
-    "wordTooShort": "Wort muss 5 Buchstaben sein",
-    "wordNotInList": "Wort nicht in Liste",
-    "hardModeViolation": "Sie müssen zuvor offenbarte Buchstaben verwenden"
-  },
-  "hints": {
-    "vowel": "Dieses Wort hat Vokale",
-    "noVowel": "Dieses Wort hat keine Vokale",
-    "letterAt": "Position"
-  },
-  "difficulty": {
-    "easy": "Leicht",
-    "normal": "Normal",
-    "hard": "Schwer",
-    "expert": "Experte"
-  },
-  "about": {
-    "title": "Über Word Guess",
-    "description": "Word Guess ist ein tägliches Wortratespiel, inspiriert von Wordle. Erraten Sie das 5-buchstabige Wort in 6 Versuchen.",
-    "howToPlay": "Anleitung",
-    "rule1": "Erraten Sie das Wort in 6 Versuchen",
-    "rule2": "Jeder Versuch muss ein gültiges 5-buchstabiges Wort sein",
-    "rule3": "Nach jedem Versuch ändern die Kacheln die Farbe",
-    "rule4": "Grün: richtige Position",
-    "rule5": "Gelb: richtiger Buchstabe, falsche Position",
-    "rule6": "Grau: Buchstabe nicht im Wort"
-  },
-  "related": {
-    "title": "Mehr entdecken",
-    "devQuiz": "Entwickler-Quiz",
-    "typingSpeed": "Tippgeschwindigkeit"
-  },
-  "head": {
-    "title": "Word Guess | DopaBrain",
-    "description": "Tägliches Wortratespiel. Erraten Sie das 5-buchstabige Wort in 6 Versuchen und verbessern Sie Ihren Wortschatz."
-  },
-  "a11y": {
-    "skip": "Zum Inhalt springen"
-  },
-  "help": {
-    "title": "So findest du das Wort",
-    "p1": "Gib ein englisches Wort in der angezeigten Länge ein. Grün heißt: richtiger Buchstabe am richtigen Platz. Gelb heißt: im Wort, aber woanders. Grau heißt: nicht im Wort. Leicht hat 4–5 Buchstaben und 8 Versuche, Normal 5–6 und 6, Schwer 6–7 und 5, Experte 7–8 und 4.",
-    "p2": "Starte mit häufigen Buchstaben wie A, E, R, S und T und prüfe danach neue. Setze einen gelben Buchstaben beim nächsten Versuch an eine andere Stelle, statt ihn zu wiederholen.",
-    "p3": "Im Tagesmodus gibt es ein Rätsel pro Tag, im Übungsmodus beliebig viele. Der schwere Modus verlangt, gefundene Buchstaben zu verwenden. Achte auf doppelte Buchstaben, sie werden leicht übersehen."
-  }
+ "meta": {
+  "title": "Englisches Wort erraten | DopaBrain",
+  "description": "Errate englische Wörter und sammle sie mit ihrer Bedeutung."
+ },
+ "app": {
+  "title": "Englisches Wort erraten",
+  "lead": "Wenn du festhängst, sieh dir die Bedeutung an.",
+  "daily": "Wort des Tages",
+  "letters": "{n} Buchst.",
+  "pick": "Wort wählen"
+ },
+ "say": {
+  "colors": "Grün: richtiger Platz. Gelb: anderer Platz. Grau: kommt nicht vor.",
+  "clue": "Bedeutung",
+  "letter": "Ein Buchstabe",
+  "clueIs": "Bedeutung: {m}",
+  "letterIs": "Buchstabe {n} ist {l}.",
+  "short": "Gib {n} Buchstaben ein.",
+  "unknown": "Das Wort steht nicht im Wörterbuch."
+ },
+ "mark": {
+  "right": "richtiger Platz",
+  "other": "anderer Platz",
+  "none": "kommt nicht vor"
+ },
+ "key": {
+  "enter": "Enter",
+  "back": "Zurück"
+ },
+ "end": {
+  "won": "In {n} Versuchen gelöst!",
+  "lost": "Knapp! Das war das Wort.",
+  "next": "Nächstes Wort",
+  "listen": "Anhören",
+  "tomorrow": "Das Wort des Tages wechselt morgen.",
+  "streak": "{n} Tage in Folge"
+ },
+ "book": {
+  "title": "Gefundene Wörter: {n}",
+  "saved": "Deine Wörter bleiben in diesem Browser."
+ },
+ "share": {
+  "button": "Teilen",
+  "copied": "Kopiert!",
+  "error": "Der Link wurde nicht kopiert. Kopiere die Adresse aus dem Browser."
+ },
+ "related": {
+  "title": "Probier als Nächstes",
+  "animal": "Tier-Persönlichkeitstest",
+  "animalLine": "Finde dein inneres Tier",
+  "color": "Farbempfindlichkeitstest",
+  "iq": "Schneller IQ-Test",
+  "mines": "Minesweeper"
+ },
+ "help": {
+  "title": "So findest du das Wort",
+  "p1": "Tippe ein englisches Wort und drück Enter. Die Farben helfen dir, es in sechs Versuchen zu finden. Gefundene Wörter sammeln sich unten mit ihrer Bedeutung.",
+  "p2": "Starte mit häufigen Buchstaben wie A, E, R, S und T und prüfe danach neue. Setze einen gelben Buchstaben beim nächsten Versuch an eine andere Stelle, statt ihn zu wiederholen."
+ },
+ "ui": {
+  "skip": "Zum Inhalt springen",
+  "theme": "Hell oder dunkel",
+  "lang": "Sprache ändern",
+  "home": "DopaBrain Startseite"
+ }
 }

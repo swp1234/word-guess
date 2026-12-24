@@ -1,98 +1,67 @@
 {
-  "meta": {
-    "description": "Daily word puzzle game in 6 attempts. Guess the 5-letter word and improve your vocabulary."
-  },
-  "app": {
-    "title": "Word Guess"
-  },
-  "game": {
-    "daily": "Daily",
-    "practice": "Practice",
-    "word": "Word"
-  },
-  "buttons": {
-    "hint": "Hint",
-    "stats": "Statistics",
-    "about": "About",
-    "share": "Share",
-    "playAgain": "Play Again"
-  },
-  "keyboard": {
-    "backspace": "Back",
-    "enter": "Enter"
-  },
-  "settings": {
-    "title": "Settings",
-    "hardMode": "Hard Mode",
-    "hardModeDesc": "Hints must be used (More Challenging)",
-    "sound": "Sound Effects",
-    "animations": "Animations"
-  },
-  "stats": {
-    "title": "Statistics",
-    "played": "Played",
-    "wins": "Wins",
-    "streak": "Streak",
-    "maxStreak": "Best",
-    "winRate": "Win Rate",
-    "distribution": "Guess Distribution",
-    "attempts": "Attempts"
-  },
-  "result": {
-    "won": "You Won!",
-    "lost": "Game Over",
-    "correct": "is correct!",
-    "answer": "The answer was",
-    "nextDaily": "Next daily puzzle",
-    "copiedToClipboard": "Copied to clipboard!",
-    "score": "Score",
-    "firstGuess": "First guess",
-    "totalScore": "Total score",
-    "newBest": "New best!"
-  },
-  "errors": {
-    "wordTooShort": "Word must be 5 letters",
-    "wordNotInList": "Word not in list",
-    "hardModeViolation": "Must use previously revealed letters"
-  },
-  "hints": {
-    "vowel": "This word has vowels",
-    "noVowel": "This word has no vowels",
-    "letterAt": "Position"
-  },
-  "difficulty": {
-    "easy": "Easy",
-    "normal": "Normal",
-    "hard": "Hard",
-    "expert": "Expert"
-  },
-  "about": {
-    "title": "About Word Guess",
-    "description": "Word Guess is a daily word puzzle game inspired by Wordle. Guess the 5-letter word in 6 attempts and improve your vocabulary.",
-    "howToPlay": "How to Play",
-    "rule1": "Guess the word in 6 attempts",
-    "rule2": "Each guess must be a valid 5-letter word",
-    "rule3": "Tiles change color after each guess",
-    "rule4": "Green: correct position",
-    "rule5": "Yellow: correct letter, wrong position",
-    "rule6": "Gray: letter not in word"
-  },
-  "related": {
-    "title": "More to Explore",
-    "devQuiz": "Dev Quiz",
-    "typingSpeed": "Typing Speed"
-  },
-  "head": {
-    "title": "Word Guess - Free Daily 5-Letter Word Puzzle | DopaBrain",
-    "description": "Daily word puzzle game in 6 attempts. Guess the 5-letter word and improve your vocabulary."
-  },
-  "a11y": {
-    "skip": "Skip to content"
-  },
-  "help": {
-    "title": "How to solve the word",
-    "p1": "Type an English word of the length shown. Green means the letter is in the right place, yellow means it is in the word but somewhere else, and gray means it is not in the word. Easy uses 4–5 letters and 8 tries, Normal 5–6 and 6, Hard 6–7 and 5, Expert 7–8 and 4.",
-    "p2": "Open with a word that uses common letters such as A, E, R, S and T, then follow with one that tests new letters. Move every yellow letter to a different spot on the next guess instead of repeating it.",
-    "p3": "Daily gives you one puzzle a day; Practice lets you play as often as you like. Hard Mode makes you use the letters you have already found. Watch for repeated letters, which are easy to miss."
-  }
+ "meta": {
+  "title": "Word Guess - Daily English Word Puzzle With Clues | DopaBrain",
+  "description": "Guess the English word in six tries and keep the ones you find."
+ },
+ "app": {
+  "title": "Word Guess",
+  "lead": "If you get stuck, ask for a clue.",
+  "daily": "Word of the day",
+  "letters": "{n} letters",
+  "pick": "Choose a word"
+ },
+ "say": {
+  "colors": "Green is right, yellow belongs in another spot, gray is not in the word.",
+  "clue": "Show a clue",
+  "letter": "Show one letter",
+  "clueIs": "Clue: {m}",
+  "letterIs": "Letter {n} is {l}.",
+  "short": "Type {n} letters.",
+  "unknown": "That word is not in the dictionary."
+ },
+ "mark": {
+  "right": "right spot",
+  "other": "other spot",
+  "none": "not in the word"
+ },
+ "key": {
+  "enter": "Enter",
+  "back": "Back"
+ },
+ "end": {
+  "won": "Solved in {n}!",
+  "lost": "So close! The word was this one.",
+  "next": "Next word",
+  "listen": "Hear it",
+  "tomorrow": "The word of the day changes tomorrow.",
+  "streak": "{n} days in a row"
+ },
+ "book": {
+  "title": "Words you found: {n}",
+  "saved": "Your words stay in this browser."
+ },
+ "share": {
+  "button": "Share",
+  "copied": "Copied!",
+  "error": "The link was not copied. Copy the address from your browser."
+ },
+ "related": {
+  "title": "Try one of these next",
+  "animal": "Animal Personality Test",
+  "animalLine": "Find your inner animal",
+  "color": "Color Sensitivity Test",
+  "iq": "Quick IQ Test",
+  "mines": "Minesweeper"
+ },
+ "help": {
+  "title": "How to solve the word",
+  "p1": "Type an English word and press Enter. Use the colors to find the word within six tries. Each word you find is kept below with its clue.",
+  "p2": "Open with a word that uses common letters such as A, E, R, S and T, then follow with one that tests new letters. Move every yellow letter to a different spot on the next guess instead of repeating it."
+ },
+ "ui": {
+  "skip": "Skip to content",
+  "theme": "Switch light or dark",
+  "lang": "Change language",
+  "home": "DopaBrain Home"
+ }
 }

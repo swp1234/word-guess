@@ -1,1157 +1,280 @@
-/**
- * Word Guess Game - Main Application Logic
- * Wordle-style 5-letter word guessing game
- */
+// Guess the English word in six tries. The clue and the word collection show meanings in the visitor's language.
+// Words and guesses stay in this browser: they are not in the address, the shared text or any event.
+(() => {
+  "use strict";
+  const STORAGE_KEY = "word_guess_v2";
+  const TRIES = 6;
+  const $ = id => document.getElementById(id);
+  const t = key => i18n.t(key);
+  const root = document.documentElement;
 
-// Game state
-let gameState = {
-    mode: 'daily', // 'daily' or 'practice'
-    difficulty: 'normal', // 'easy', 'normal', 'hard', 'expert'
-    currentWord: '',
-    wordLength: 5,
-    guesses: [],       // Completed/submitted guesses only
-    currentGuess: [],  // Letters being typed for current row
-    gameOver: false,
-    won: false,
-    attempts: 6,
-    hints: 3,
-    hintRevealed: [],
-    validating: false,
-    hardMode: false,
-    soundEnabled: true,
-    animationsEnabled: true,
-    stats: {
-        played: 0,
-        wins: 0,
-        losses: 0,
-        streak: 0,
-        distribution: [0, 0, 0, 0, 0, 0, 0, 0], // Distribution by attempts (up to 8)
-        totalAttempts: 0
-    }
-};
-window.gameState = gameState;
-
-const wordGuessStages = new Set();
-
-function trackWordGuessStage(name) {
-    if (wordGuessStages.has(name)) return;
+  const wordGuessStages = new Set();
+  function trackWordGuessStage(name) {
+    if (wordGuessStages.has(name) || typeof gtag !== "function") return;
     wordGuessStages.add(name);
-    if (typeof gtag === 'function') {
-        gtag('event', name);
-    } else {
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push(['event', name, {}]);
-    }
-}
-
-// Visual feedback helpers
-function shakeBoard() {
-    if (!tilesContainer) return;
-    tilesContainer.classList.add('shake');
-    setTimeout(() => tilesContainer.classList.remove('shake'), 400);
-}
-
-// Inject shake animation CSS
-(function() {
-    const s = document.createElement('style');
-    s.textContent = '@keyframes wg-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}.shake{animation:wg-shake .4s ease}';
-    document.head.appendChild(s);
-})();
-
-function spawnConfetti() {
-    const container = document.querySelector('.game-board') || document.body;
-    const colors = ['#6aaa64', '#c9b458', '#e67e22', '#3498db', '#e74c3c', '#2ecc71'];
-    for (let i = 0; i < 40; i++) {
-        const p = document.createElement('div');
-        p.style.cssText = `position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:9999;background:${colors[i % colors.length]};left:${50 + (Math.random()-0.5)*40}%;top:40%;opacity:1;transition:none;`;
-        container.appendChild(p);
-        const tx = (Math.random() - 0.5) * 300;
-        const ty = -100 - Math.random() * 200;
-        requestAnimationFrame(() => {
-            p.style.transition = 'all 1s ease-out';
-            p.style.transform = `translate(${tx}px, ${ty}px) rotate(${Math.random()*360}deg)`;
-            p.style.opacity = '0';
-        });
-        setTimeout(() => p.remove(), 1200);
-    }
-}
-
-let _newBestShown = false;
-
-function showNewBest() {
-    let el = document.getElementById('new-best-flash');
-    if (!el) {
-        el = document.createElement('div');
-        el.id = 'new-best-flash';
-        el.style.cssText = 'position:fixed;top:20%;left:50%;transform:translate(-50%,-50%) scale(0);font-family:var(--heading,"Syne",sans-serif);font-size:32px;font-weight:800;color:#fbbf24;text-shadow:0 0 30px rgba(251,191,36,0.6);pointer-events:none;z-index:200;transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),opacity 0.4s;opacity:0;white-space:nowrap;';
-        document.body.appendChild(el);
-    }
-    el.textContent = i18n.t('result.newBest');
-    el.style.transform = 'translate(-50%,-50%) scale(1.2)';
-    el.style.opacity = '1';
-    setTimeout(() => {
-        el.style.transform = 'translate(-50%,-50%) scale(0.8)';
-        el.style.opacity = '0';
-    }, 1200);
-}
-
-function showFloatingStreak(streak) {
-    if (streak < 2) return;
-    const el = document.createElement('div');
-    el.textContent = `${streak} STREAK!`;
-    el.style.cssText = 'position:fixed;top:30%;left:50%;transform:translateX(-50%);font-size:28px;font-weight:bold;color:#c9b458;z-index:9999;pointer-events:none;text-shadow:0 0 10px rgba(201,180,88,0.5);opacity:1;transition:all 1.2s ease-out;';
-    document.body.appendChild(el);
-    requestAnimationFrame(() => {
-        el.style.top = '20%';
-        el.style.opacity = '0';
-    });
-    setTimeout(() => el.remove(), 1400);
-}
-
-// DOM Elements
-const tilesContainer = document.getElementById('tiles-container');
-const virtualKeyboard = document.getElementById('virtual-keyboard');
-const backspaceBtn = document.getElementById('backspace-btn');
-const enterBtn = document.getElementById('enter-btn');
-const errorMessage = document.getElementById('error-message');
-const resultModal = document.getElementById('result-modal');
-const settingsModal = document.getElementById('settings-modal');
-const statsModal = document.getElementById('stats-modal');
-const aboutModal = document.getElementById('about-modal');
-const langMenu = document.getElementById('lang-menu');
-const hardModeCheckbox = document.getElementById('hard-mode');
-const soundToggle = document.getElementById('sound-toggle');
-const animationsToggle = document.getElementById('animations-toggle');
-const dailyCounterDiv = document.getElementById('daily-counter');
-const timerDiv = document.getElementById('timer');
-const hintBtn = document.getElementById('hint-btn');
-const hintText = document.getElementById('hint-text');
-const dailyModeBtn = document.getElementById('daily-mode-btn');
-const practiceModeBtn = document.getElementById('practice-mode-btn');
-
-// Audio context for sound effects
-let audioContext;
-
-/**
- * Initialize audio context (required for Web Audio API)
- */
-function initAudioContext() {
-    if (!audioContext) {
-        audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    }
-}
-
-/**
- * Play a sound effect
- */
-function playSound(type = 'pop') {
-    if (!gameState.soundEnabled || !audioContext) return;
-
-    try {
-        const now = audioContext.currentTime;
-        const osc = audioContext.createOscillator();
-        const gain = audioContext.createGain();
-
-        osc.connect(gain);
-        gain.connect(audioContext.destination);
-
-        switch (type) {
-            case 'pop': // Key press
-                osc.frequency.value = 800;
-                osc.type = 'sine';
-                gain.gain.setValueAtTime(0.1, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
-                osc.start(now);
-                osc.stop(now + 0.1);
-                break;
-
-            case 'correct': // Word guessed correctly
-                osc.frequency.value = 523.25; // C5
-                osc.type = 'sine';
-                gain.gain.setValueAtTime(0.2, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
-                osc.start(now);
-                osc.stop(now + 0.3);
-
-                const osc2 = audioContext.createOscillator();
-                osc2.frequency.value = 659.25; // E5
-                osc2.type = 'sine';
-                osc2.connect(gain);
-                osc2.start(now + 0.1);
-                osc2.stop(now + 0.4);
-                break;
-
-            case 'error': // Invalid word
-                osc.frequency.value = 300;
-                osc.type = 'square';
-                gain.gain.setValueAtTime(0.15, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
-                osc.start(now);
-                osc.stop(now + 0.2);
-                break;
-
-            case 'flip': // Tile flip animation
-                osc.frequency.value = 600;
-                osc.type = 'sine';
-                gain.gain.setValueAtTime(0.08, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
-                osc.start(now);
-                osc.stop(now + 0.05);
-                break;
-        }
-    } catch (e) {
-        console.log('Sound playback failed:', e);
-    }
-}
-
-/**
- * Initialize game board with tiles (dynamic rows x cols)
- */
-function initializeTiles() {
-    tilesContainer.innerHTML = '';
-    const totalTiles = gameState.attempts * gameState.wordLength;
-    tilesContainer.style.gridTemplateColumns = `repeat(${gameState.wordLength}, 1fr)`;
-    for (let i = 0; i < totalTiles; i++) {
-        const tile = document.createElement('div');
-        tile.className = 'tile';
-        tile.id = `tile-${i}`;
-        tilesContainer.appendChild(tile);
-    }
-}
-
-/**
- * Initialize virtual keyboard
- */
-function initializeKeyboard() {
-    virtualKeyboard.innerHTML = '';
-    const rows = [
-        ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
-        ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
-        ['Z', 'X', 'C', 'V', 'B', 'N', 'M']
-    ];
-
-    rows.forEach((row, rowIndex) => {
-        const rowDiv = document.createElement('div');
-        rowDiv.className = 'keyboard-row';
-
-        row.forEach(letter => {
-            const btn = document.createElement('button');
-            btn.className = 'key-btn';
-            btn.textContent = letter;
-            btn.dataset.key = letter;
-            btn.addEventListener('click', () => handleKeyPress(letter));
-            rowDiv.appendChild(btn);
-        });
-
-        virtualKeyboard.appendChild(rowDiv);
-    });
-}
-
-/**
- * Handle key press (letter)
- */
-function handleKeyPress(letter) {
-    if (gameState.gameOver) return;
-
-    initAudioContext();
-    playSound('pop');
-
-    if (gameState.currentGuess.length < gameState.wordLength) {
-        gameState.currentGuess.push(letter.toUpperCase());
-        updateTiles();
-    }
-}
-
-/**
- * Handle backspace
- */
-function handleBackspace() {
-    if (gameState.gameOver) return;
-
-    if (gameState.currentGuess.length > 0) {
-        gameState.currentGuess.pop();
-        updateTiles();
-    }
-}
-
-/**
- * Handle enter/submit guess
- */
-async function handleEnter() {
-    if (gameState.gameOver || gameState.validating) return;
-
-    const currentGuess = gameState.currentGuess;
-
-    // Validation
-    if (!currentGuess || currentGuess.length !== gameState.wordLength) {
-        showError(i18n.t('errors.wordTooShort').replace('5', gameState.wordLength));
-        return;
-    }
-
-    const word = currentGuess.join('');
-
-    // Async API validation
-    gameState.validating = true;
-    enterBtn.classList.add('loading');
-    const valid = await isValidWordAsync(word);
-    gameState.validating = false;
-    enterBtn.classList.remove('loading');
-
-    if (!valid) {
-        showError(i18n.t('errors.wordNotInList'));
-        shakeBoard();
-        if (typeof Haptic !== 'undefined') Haptic.medium();
-        return;
-    }
-
-    // Hard mode validation
-    if (gameState.hardMode && !validateHardMode(currentGuess)) {
-        showError(i18n.t('errors.hardModeViolation'));
-        return;
-    }
-
-    // Move current guess to completed guesses and reset
-    gameState.guesses.push([...currentGuess]);
-    gameState.currentGuess = [];
-    if (gameState.guesses.length === 1) trackWordGuessStage('word_guess_start');
-    if (gameState.guesses.length === 2) trackWordGuessStage('word_guess_progress');
-
-    // Submit guess and save daily state
-    submitGuess(gameState.guesses[gameState.guesses.length - 1]);
-    saveDailyState();
-}
-
-/**
- * Validate hard mode rules
- */
-function validateHardMode(currentGuess) {
-    const word = currentGuess.join('');
-
-    for (const guess of gameState.guesses) {
-        const guessWord = guess.join('');
-        for (let i = 0; i < gameState.wordLength; i++) {
-            if (guessWord[i] === gameState.currentWord[i] && word[i] !== guessWord[i]) {
-                return false; // Must use correct letters in correct positions
-            }
-            if (gameState.currentWord.includes(guessWord[i]) &&
-                guessWord[i] !== gameState.currentWord[i] &&
-                !word.includes(guessWord[i])) {
-                return false; // Must include yellow letters
-            }
-        }
-    }
-
-    return true;
-}
-
-/**
- * Submit a guess and check answer
- */
-function submitGuess(currentGuess) {
-    const word = currentGuess.join('');
-
-    // Check if word matches
-    const isCorrect = word === gameState.currentWord;
-
-    // Apply feedback colors with animation
-    animateTileFlips(currentGuess, isCorrect);
-
-    if (isCorrect) {
-        gameState.gameOver = true;
-        gameState.won = true;
-        // Score: fewer guesses = more points + streak bonus
-        const attemptScore = (gameState.attempts - gameState.guesses.length + 1) * 100;
-        const streakBonus = Math.min(gameState.stats.streak, 10) * 20;
-        const hintPenalty = (3 - gameState.hints) * 30;
-        gameState.roundScore = Math.max(0, attemptScore + streakBonus - hintPenalty);
-        gameState.stats.totalScore = (gameState.stats.totalScore || 0) + gameState.roundScore;
-        updateStats(true);
-        if (typeof Haptic !== 'undefined') Haptic.success();
-        setTimeout(() => {
-            playSound('correct');
-            spawnConfetti();
-            // Perfect game — first attempt!
-            if (gameState.guesses.length === 1) {
-                const perfectEl = document.createElement('div');
-                perfectEl.textContent = '🎯 PERFECT!';
-                perfectEl.style.cssText = 'position:fixed;top:35%;left:50%;transform:translate(-50%,-50%) scale(0);font-size:36px;font-weight:900;color:#6aaa64;text-shadow:0 0 20px rgba(106,170,100,0.6);pointer-events:none;z-index:9999;transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1),opacity 0.5s;opacity:0;';
-                document.body.appendChild(perfectEl);
-                requestAnimationFrame(() => { perfectEl.style.transform = 'translate(-50%,-50%) scale(1.3)'; perfectEl.style.opacity = '1'; });
-                setTimeout(() => { perfectEl.style.opacity = '0'; perfectEl.style.transform = 'translate(-50%,-50%) scale(0.8)'; }, 1500);
-                setTimeout(() => perfectEl.remove(), 2200);
-            }
-            showFloatingStreak(gameState.stats.streak);
-            showResultModal(true);
-        }, 600);
-    } else if (gameState.guesses.length >= gameState.attempts) {
-        gameState.gameOver = true;
-        gameState.won = false;
-        updateStats(false);
-        if (typeof Haptic !== 'undefined') Haptic.heavy();
-        setTimeout(() => {
-            playSound('error');
-            shakeBoard();
-            showResultModal(false);
-        }, 600);
-    } else {
-        // Wrong guess but still has attempts — shake feedback
-        setTimeout(() => shakeBoard(), 500);
-    }
-
-    if (gameState.gameOver) trackWordGuessStage('word_guess_complete');
-    updateKeyboardColors();
-}
-
-/**
- * Animate tile flips and apply feedback
- */
-function animateTileFlips(currentGuess, isCorrect) {
-    const startIndex = (gameState.guesses.length - 1) * gameState.wordLength;
-    const feedback = evaluateGuess(currentGuess);
-
-    currentGuess.forEach((letter, i) => {
-        const tileIndex = startIndex + i;
-        const tile = document.getElementById(`tile-${tileIndex}`);
-        const status = feedback[i];
-
-        setTimeout(() => {
-            playSound('flip');
-
-            if (gameState.animationsEnabled) {
-                tile.classList.add('flip');
-            }
-
-            setTimeout(() => {
-                tile.classList.add(status);
-                tile.classList.remove('filled');
-            }, gameState.animationsEnabled ? 300 : 0);
-        }, i * (gameState.animationsEnabled ? 100 : 50));
-    });
-}
-
-/**
- * Evaluate a guess against the answer
- */
-function evaluateGuess(guess) {
-    const feedback = [];
-    const answerLetters = gameState.currentWord.split('');
-    const guessLetters = guess.join('').split('');
-    const wLen = gameState.wordLength;
-    const used = new Array(wLen).fill(false);
-
-    // First pass: mark correct letters
-    for (let i = 0; i < wLen; i++) {
-        if (guessLetters[i] === answerLetters[i]) {
-            feedback[i] = 'correct';
-            used[i] = true;
-        }
-    }
-
-    // Second pass: mark present letters
-    for (let i = 0; i < wLen; i++) {
-        if (feedback[i]) continue;
-
-        let found = false;
-        for (let j = 0; j < wLen; j++) {
-            if (!used[j] && guessLetters[i] === answerLetters[j]) {
-                feedback[i] = 'present';
-                used[j] = true;
-                found = true;
-                break;
-            }
-        }
-
-        if (!found) {
-            feedback[i] = 'absent';
-        }
-    }
-
-    return feedback;
-}
-
-/**
- * Update tiles display
- */
-function updateTiles() {
-    const tiles = document.querySelectorAll('.tile');
-    tiles.forEach((tile, i) => {
-        tile.textContent = '';
-        tile.classList.remove('filled', 'active', 'correct', 'present', 'absent', 'flip');
-    });
-
-    // Render completed guesses (with color feedback)
-    gameState.guesses.forEach((guess, guessIndex) => {
-        const feedback = evaluateGuess(guess);
-        guess.forEach((letter, letterIndex) => {
-            const tileIndex = guessIndex * gameState.wordLength + letterIndex;
-            const tile = document.getElementById(`tile-${tileIndex}`);
-            tile.textContent = letter;
-            tile.classList.add('filled');
-            tile.classList.add(feedback[letterIndex]);
-        });
-    });
-
-    // Render current (in-progress) guess
-    const currentRowIndex = gameState.guesses.length;
-    if (currentRowIndex < gameState.attempts) {
-        gameState.currentGuess.forEach((letter, letterIndex) => {
-            const tileIndex = currentRowIndex * gameState.wordLength + letterIndex;
-            const tile = document.getElementById(`tile-${tileIndex}`);
-            tile.textContent = letter;
-            tile.classList.add('filled', 'active');
-        });
-    }
-}
-
-/**
- * Update keyboard colors based on guesses
- */
-function updateKeyboardColors() {
-    const keyBtns = document.querySelectorAll('.key-btn');
-    const letterStatus = {};
-
-    gameState.guesses.forEach((guess, guessIndex) => {
-        const feedback = evaluateGuess(guess);
-        guess.forEach((letter, i) => {
-            const status = feedback[i];
-            if (!letterStatus[letter] || (status === 'correct' && letterStatus[letter] !== 'correct') ||
-                (status === 'present' && letterStatus[letter] === 'absent')) {
-                letterStatus[letter] = status;
-            }
-        });
-    });
-
-    keyBtns.forEach(btn => {
-        const letter = btn.dataset.key;
-        btn.classList.remove('correct', 'present', 'absent');
-        if (letterStatus[letter]) {
-            btn.classList.add(letterStatus[letter]);
-        }
-    });
-}
-
-/**
- * Show error message
- */
-function showError(message) {
-    errorMessage.textContent = message;
-    errorMessage.classList.remove('hidden');
-
-    setTimeout(() => {
-        errorMessage.classList.add('hidden');
-    }, 2000);
-}
-
-/**
- * Update game statistics
- */
-function updateStats(won) {
-    gameState.stats.played++;
+    gtag("event", name, { event_category: "word_guess" });
+  }
+
+  const load = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (_) { return {}; } };
+  const saved = { mode: "daily", games: {}, book: [], streak: { day: 0, count: 0 }, ...load() };
+  const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (_) { /* storage is off */ } };
+
+  // A new daily word at local midnight; 37 steps through the list visits every word before one repeats.
+  const today = () => { const now = new Date(); return Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 0, 1)) / 86400000); };
+  const listOf = length => WORDS.filter(word => word.length === length);
+  // Words that sound the same in most languages would give the daily word away with the clue.
+  const SAME = ["pizza", "panda", "robot", "hotel", "piano"];
+  function dailyWord() { const list = listOf(5).filter(word => !SAME.includes(word)); return list[today() * 37 % list.length]; }
+  function practiceWord(length, last) {
+    const list = listOf(length).filter(word => word !== last), left = list.filter(word => !saved.book.includes(word));
+    const pool = left.length ? left : list;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  function newGame(mode, last) {
+    return { word: mode === "daily" ? dailyWord() : practiceWord(Number(mode), last), day: today(), guesses: [], clue: false, letters: [], over: false };
+  }
+  let game, typed = "";
+  const asked = new URLSearchParams(location.search).get("mode");
+  if (asked === "daily" || asked === "practice") saved.mode = asked === "daily" ? "daily" : "5";
+  if (!["daily", "4", "5", "6"].includes(saved.mode)) saved.mode = "daily";
+  function open(mode) {
+    saved.mode = mode;
+    const kept = saved.games[mode], fits = kept && WORDS.includes(kept.word) && (mode === "daily" ? kept.day === today() : !kept.over);
+    game = saved.games[mode] = fits ? kept : newGame(mode, kept?.word);
+    typed = "";
+    save();
+    loadDictionary(game.word.length);
+    render();
+    say(game.over ? "" : t("say.colors"));
+  }
+
+  // Every guess has to be a real word. If the list cannot be loaded, any word is accepted.
+  const dictionaries = {};
+  function loadDictionary(length) {
+    dictionaries[length] = dictionaries[length] || fetch(`js/words/${length}.txt?v=20261225`).then(response => {
+      if (!response.ok) throw new Error(`words ${length}`);
+      return response.text();
+    }).then(text => new Set(text.split("\n"))).catch(() => { delete dictionaries[length]; return null; });
+    return dictionaries[length];
+  }
+  const meanings = {};
+  async function loadMeanings() {
+    const lang = i18n.currentLang;
+    if (!meanings[lang]) meanings[lang] = await fetch(`js/words/${lang}.json?v=20261225`).then(response => response.json()).catch(() => ({}));
+  }
+  const meaning = word => meanings[i18n.currentLang]?.[word] || "";
+
+  // Greens first, then yellows as long as that letter is still left in the word.
+  function judge(guess, word) {
+    const marks = Array(word.length).fill("none"), left = [...word];
+    [...guess].forEach((letter, i) => { if (letter === word[i]) { marks[i] = "right"; left[i] = ""; } });
+    [...guess].forEach((letter, i) => { const at = left.indexOf(letter); if (marks[i] === "none" && at >= 0) { marks[i] = "other"; left[at] = ""; } });
+    return marks;
+  }
+
+  const say = text => { $("say").textContent = text; };
+  let busy = false;
+  async function submit() {
+    if (busy || game.over) return;
+    const { word } = game, guess = typed, current = game;
+    if (guess.length < word.length) { say(t("say.short").replace("{n}", word.length)); shake(); return; }
+    busy = true;
+    const known = await loadDictionary(word.length);
+    busy = false;
+    if (current !== game || guess !== typed) return;
+    if (known && !known.has(guess)) { say(t("say.unknown")); shake(); return; }
+    game.guesses.push(guess);
+    typed = "";
+    if (game.guesses.length === 1) trackWordGuessStage("word_guess_start");
+    if (game.guesses.length === 2) trackWordGuessStage("word_guess_progress");
+    const won = guess === word;
+    game.over = won || game.guesses.length === TRIES;
+    if (game.over) trackWordGuessStage("word_guess_complete");
     if (won) {
-        gameState.stats.wins++;
-        gameState.stats.streak++;
-        if (!gameState.stats.maxStreak || gameState.stats.streak > gameState.stats.maxStreak) {
-            gameState.stats.maxStreak = gameState.stats.streak;
-            if (!_newBestShown) {
-                _newBestShown = true;
-                showNewBest();
-            }
-        }
-        const attemptIndex = gameState.guesses.length - 1;
-        // Extend distribution array if needed
-        while (gameState.stats.distribution.length <= attemptIndex) {
-            gameState.stats.distribution.push(0);
-        }
-        gameState.stats.distribution[attemptIndex]++;
-    } else {
-        gameState.stats.losses++;
-        gameState.stats.streak = 0;
+      saved.book = [word, ...saved.book.filter(other => other !== word)];
+      if (saved.mode === "daily") saved.streak = { day: game.day, count: saved.streak.day === game.day - 1 ? saved.streak.count + 1 : 1 };
     }
-    gameState.stats.totalAttempts += gameState.guesses.length;
+    save();
+    render(true);
+    const marks = judge(guess, word);
+    say(game.over ? "" : [...guess].map((letter, i) => `${letter.toUpperCase()} ${t(`mark.${marks[i]}`)}`).join(", "));
+    $("say").classList.toggle("wg-hidden", !game.over);
+    if (game.over) $("result").scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+  }
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function shake() {
+    $("say").classList.remove("wg-hidden");
+    const row = $("board").children[game.guesses.length];
+    if (!calm) row.animate([0, -7, 7, -4, 4, 0].map(x => ({ transform: `translateX(${x}px)` })), 260);
+  }
+  function press(key) {
+    if (game.over) return;
+    if (key === "enter") { submit(); return; }
+    typed = key === "back" ? typed.slice(0, -1) : (typed + key).slice(0, game.word.length);
+    renderBoard();
+  }
 
-    // Save stats and daily state
-    saveStats();
-    saveDailyState();
-}
-
-/**
- * Save stats to localStorage
- */
-function saveStats() {
-    localStorage.setItem('wordguess-stats', JSON.stringify(gameState.stats));
-}
-
-/**
- * Load stats from localStorage
- */
-function loadStats() {
-    const saved = localStorage.getItem('wordguess-stats');
-    if (saved) {
-        const parsed = JSON.parse(saved);
-        // Ensure maxStreak exists for forward compatibility
-        if (typeof parsed.maxStreak === 'undefined') {
-            parsed.maxStreak = parsed.streak || 0;
-        }
-        gameState.stats = parsed;
+  function hint() {
+    if (!game.clue) game.clue = true;
+    else {
+      const found = i => game.letters.includes(i) || game.guesses.some(guess => guess[i] === game.word[i]);
+      const next = [...game.word].findIndex((_, i) => !found(i));
+      if (next < 0) return;
+      game.letters.push(next);
     }
-}
+    save();
+    render();
+  }
 
-/**
- * Save daily game state to localStorage (for restore on page reload)
- */
-function saveDailyState() {
-    if (gameState.mode !== 'daily') return;
-    const state = {
-        dayNumber: getDayNumber(),
-        difficulty: gameState.difficulty,
-        word: gameState.currentWord,
-        guesses: gameState.guesses,
-        currentGuess: gameState.currentGuess,
-        gameOver: gameState.gameOver,
-        won: gameState.won,
-        hints: gameState.hints,
-        hintRevealed: gameState.hintRevealed
-    };
-    localStorage.setItem('wordguess-daily-state', JSON.stringify(state));
-}
-
-/**
- * Load daily game state from localStorage
- * Returns null if no saved state or different day
- */
-function loadDailyState() {
-    const saved = localStorage.getItem('wordguess-daily-state');
-    if (!saved) return null;
-    const state = JSON.parse(saved);
-    if (state.dayNumber !== getDayNumber()) return null;
-    return state;
-}
-
-/**
- * Show result modal
- */
-function showResultModal(won) {
-    const resultTitle = document.getElementById('result-title');
-    const resultMessage = document.getElementById('result-message');
-    const resultStats = document.getElementById('result-stats');
-
-    if (won) {
-        resultTitle.textContent = i18n.t('result.won');
-        resultTitle.style.color = 'var(--color-correct)';
-        resultMessage.innerHTML = `<strong>${gameState.currentWord}</strong> ${i18n.t('result.correct')}`;
-    } else {
-        resultTitle.textContent = i18n.t('result.lost');
-        resultTitle.style.color = 'var(--color-error)';
-        resultMessage.innerHTML = `${i18n.t('result.answer')}: <strong>${gameState.currentWord}</strong>`;
-    }
-
-    // Show next puzzle timer for daily mode
-    if (gameState.mode === 'daily') {
-        const nextDate = new Date();
-        nextDate.setDate(nextDate.getDate() + 1);
-        nextDate.setHours(0, 0, 0, 0);
-        const timeUntil = formatTimeUntil(nextDate);
-        resultMessage.innerHTML += `<br><small>${i18n.t('result.nextDaily')}: ${timeUntil}</small>`;
-    }
-
-    // First-guess accuracy rating
-    let firstGuessRating = '';
-    if (gameState.guesses.length > 0) {
-        const firstGuess = gameState.guesses[0];
-        let correctLetters = 0;
-        for (let i = 0; i < firstGuess.length; i++) {
-            if (firstGuess[i] === gameState.currentWord[i]) correctLetters++;
-            else if (gameState.currentWord.includes(firstGuess[i])) correctLetters += 0.5;
-        }
-        const accuracy = Math.round((correctLetters / gameState.wordLength) * 100);
-        const ratingEmoji = accuracy >= 80 ? '🎯' : accuracy >= 50 ? '👍' : accuracy >= 20 ? '🤔' : '🎲';
-        firstGuessRating = `
-        <div class="result-stat">
-            <span class="result-stat-label">${ratingEmoji} ${i18n.t('result.firstGuess')}</span>
-            <span class="result-stat-value">${accuracy}%</span>
-        </div>`;
-    }
-
-    const scoreHtml = won && gameState.roundScore ? `
-        <div class="result-stat">
-            <span class="result-stat-label">${i18n.t('result.score')}</span>
-            <span class="result-stat-value" style="color:var(--color-correct);font-weight:700">+${gameState.roundScore}</span>
-        </div>` : '';
-
-    resultStats.innerHTML = `
-        ${scoreHtml}
-        <div class="result-stat">
-            <span class="result-stat-label">${i18n.t('stats.attempts')}</span>
-            <span class="result-stat-value">${gameState.guesses.length}/${gameState.attempts}</span>
-        </div>
-        ${firstGuessRating}
-        <div class="result-stat">
-            <span class="result-stat-label">${i18n.t('stats.streak')}</span>
-            <span class="result-stat-value">${gameState.stats.streak}</span>
-        </div>
-        <div class="result-stat">
-            <span class="result-stat-label">${i18n.t('stats.winRate')}</span>
-            <span class="result-stat-value">${gameState.stats.played > 0 ? Math.round(gameState.stats.wins / gameState.stats.played * 100) : 0}%</span>
-        </div>
-        <div class="result-stat">
-            <span class="result-stat-label">${i18n.t('result.totalScore')}</span>
-            <span class="result-stat-value">${gameState.stats.totalScore || 0}</span>
-        </div>
-    `;
-
-    resultModal.classList.remove('hidden');
-
-}
-
-/**
- * Format time until next puzzle
- */
-function formatTimeUntil(date) {
-    const now = new Date();
-    const diff = date - now;
-    const hours = Math.floor(diff / 3600000);
-    const minutes = Math.floor((diff % 3600000) / 60000);
-
-    return `${hours}h ${minutes}m`;
-}
-
-/**
- * Update daily timer
- */
-function updateDailyTimer() {
-    if (gameState.mode !== 'daily') return;
-
-    const nextDate = new Date();
-    nextDate.setDate(nextDate.getDate() + 1);
-    nextDate.setHours(0, 0, 0, 0);
-
-    timerDiv.textContent = formatTimeUntil(nextDate);
-
-    setTimeout(updateDailyTimer, 60000); // Update every minute
-}
-
-/**
- * Start new game
- */
-function startNewGame(mode = 'daily') {
-    gameState.mode = mode;
-    gameState.guesses = [];
-    gameState.currentGuess = [];
-    gameState.gameOver = false;
-    gameState.won = false;
-    gameState.hints = 3;
-    gameState.hintRevealed = [];
-    gameState.validating = false;
-    _newBestShown = false;
-
-    // Apply difficulty tier settings
-    const tier = DIFFICULTY_TIERS[gameState.difficulty] || DIFFICULTY_TIERS.normal;
-    gameState.attempts = tier.maxGuesses;
-
-    if (mode === 'daily') {
-        gameState.currentWord = getWordOfTheDay(gameState.difficulty);
-        dailyCounterDiv.classList.remove('hidden');
-        updateDailyTimer();
-
-        // Restore saved daily state if available
-        const savedDaily = loadDailyState();
-        if (savedDaily && savedDaily.difficulty === gameState.difficulty) {
-            gameState.guesses = savedDaily.guesses || [];
-            gameState.currentGuess = savedDaily.currentGuess || [];
-            gameState.gameOver = savedDaily.gameOver || false;
-            gameState.won = savedDaily.won || false;
-            gameState.hints = typeof savedDaily.hints === 'number' ? savedDaily.hints : 3;
-            gameState.hintRevealed = savedDaily.hintRevealed || [];
-            gameState.currentWord = savedDaily.word || gameState.currentWord;
-        }
-    } else {
-        gameState.currentWord = getRandomWord(gameState.difficulty);
-        dailyCounterDiv.classList.add('hidden');
-    }
-
-    // Set dynamic word length from selected word
-    gameState.wordLength = gameState.currentWord.length;
-    _expectedWordLength = gameState.wordLength;
-
-    // Update difficulty HUD badge
-    updateDifficultyHUD();
-
-    hintText.classList.add('hidden');
-    hintBtn.disabled = gameState.hints <= 0;
-    resultModal.classList.add('hidden');
-    errorMessage.classList.add('hidden');
-
-    initializeTiles();
-    initializeKeyboard();
-    updateTiles();
-    updateKeyboardColors();
-
-    // If daily was already completed, show result
-    if (mode === 'daily' && gameState.gameOver) {
-        setTimeout(() => showResultModal(gameState.won), 300);
-    }
-}
-
-/**
- * Update difficulty HUD badge text
- */
-function updateDifficultyHUD() {
-    const badge = document.getElementById('difficulty-badge');
-    if (!badge) return;
-    const labels = {
-        easy: i18n.t('difficulty.easy', 'Easy'),
-        normal: i18n.t('difficulty.normal', 'Normal'),
-        hard: i18n.t('difficulty.hard', 'Hard'),
-        expert: i18n.t('difficulty.expert', 'Expert')
-    };
-    badge.textContent = labels[gameState.difficulty] || labels.normal;
-    badge.className = 'difficulty-badge difficulty-' + gameState.difficulty;
-}
-
-/**
- * Set difficulty and restart game
- */
-function setDifficulty(diff) {
-    if (gameState.difficulty === diff) return;
-    gameState.difficulty = diff;
-    localStorage.setItem('wordguess-difficulty', diff);
-
-    // Update selector UI
-    document.querySelectorAll('.diff-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.difficulty === diff);
+  function renderBoard(fresh) {
+    const { word, guesses } = game;
+    $("board").style.setProperty("--n", word.length);
+    $("board").replaceChildren(...Array.from({ length: TRIES }, (_, r) => {
+      const row = document.createElement("div"), guess = guesses[r], marks = guess && judge(guess, word), active = r === guesses.length && !game.over;
+      row.className = `wg-row${fresh && r === guesses.length - 1 ? " fresh" : ""}`;
+      row.setAttribute("role", "img");
+      row.setAttribute("aria-label", guess ? [...guess].map((letter, i) => `${letter.toUpperCase()} ${t(`mark.${marks[i]}`)}`).join(", ") : active ? typed.toUpperCase() || "–" : "–");
+      row.append(...Array.from({ length: word.length }, (_, i) => {
+        const cell = document.createElement("span"), ghost = active && !typed[i] && game.letters.includes(i);
+        cell.className = guess ? marks[i] : active && typed[i] ? "typed" : ghost ? "ghost" : "";
+        cell.style.setProperty("--i", i);
+        cell.textContent = (guess ? guess[i] : active ? typed[i] || (ghost ? word[i] : "") : "").toUpperCase();
+        return cell;
+      }));
+      return row;
+    }));
+  }
+  function renderKeys() {
+    const best = {}, rank = { none: 0, other: 1, right: 2 };
+    game.guesses.forEach(guess => judge(guess, game.word).forEach((mark, i) => { if (!(rank[best[guess[i]]] >= rank[mark])) best[guess[i]] = mark; }));
+    $("virtual-keyboard").replaceChildren(...["qwertyuiop", "asdfghjkl", "zxcvbnm"].map((letters, r) => {
+      const row = document.createElement("div");
+      const key = (name, label, className) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.key = name;
+        button.textContent = label;
+        button.className = className || "";
+        return button;
+      };
+      row.append(...[...letters].map(letter => {
+        const button = key(letter, letter.toUpperCase(), best[letter]);
+        if (best[letter]) button.setAttribute("aria-label", `${letter.toUpperCase()} ${t(`mark.${best[letter]}`)}`);
+        return button;
+      }));
+      if (r === 2) {
+        const enter = key("enter", t("key.enter"), "wide main"), back = key("back", "⌫", "wide");
+        enter.id = "enter-btn";
+        back.setAttribute("aria-label", t("key.back"));
+        row.prepend(back);
+        row.append(enter);
+      }
+      return row;
+    }));
+  }
+  function render(fresh) {
+    const { word, over } = game, won = over && game.guesses.at(-1) === word;
+    document.querySelectorAll("#modes button").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.mode === saved.mode));
+      if (button.dataset.mode !== "daily") button.textContent = t("app.letters").replace("{n}", button.dataset.mode);
     });
-
-    startNewGame(gameState.mode);
-}
-
-/**
- * Show statistics modal
- */
-function showStatsModal() {
-    document.getElementById('stat-played').textContent = gameState.stats.played;
-    document.getElementById('stat-wins').textContent = gameState.stats.wins;
-    document.getElementById('stat-streak').textContent = gameState.stats.streak;
-    const maxStreakEl = document.getElementById('stat-maxstreak');
-    if (maxStreakEl) maxStreakEl.textContent = gameState.stats.maxStreak || 0;
-    const totalScoreEl = document.getElementById('stat-totalscore');
-    if (totalScoreEl) totalScoreEl.textContent = gameState.stats.totalScore || 0;
-    const winRate = gameState.stats.played > 0 ? Math.round(gameState.stats.wins / gameState.stats.played * 100) : 0;
-    document.getElementById('stat-winrate').textContent = winRate + '%';
-
-    // Draw distribution chart
-    const maxCount = Math.max(...gameState.stats.distribution, 1);
-    const chartDiv = document.getElementById('distribution-chart');
-    chartDiv.innerHTML = '';
-
-    const distLen = Math.max(gameState.stats.distribution.length, gameState.attempts);
-    for (let i = 0; i < distLen; i++) {
-        const count = gameState.stats.distribution[i] || 0;
-        const percentage = (count / maxCount) * 100;
-
-        const row = document.createElement('div');
-        row.className = 'distribution-row';
-        row.innerHTML = `
-            <div class="distribution-label">${i + 1}</div>
-            <div class="distribution-bar">
-                <div class="distribution-fill" style="width: ${percentage}%"></div>
-            </div>
-            <div class="distribution-count">${count}</div>
-        `;
-        chartDiv.appendChild(row);
+    renderBoard(fresh);
+    renderKeys();
+    const last = game.letters.at(-1), more = game.letters.length < 2;
+    $("hint-btn").textContent = t(game.clue ? "say.letter" : "say.clue");
+    $("hint-btn").disabled = game.clue && !more;
+    $("clue").hidden = !game.clue || over;
+    $("clue").textContent = t("say.clueIs").replace("{m}", meaning(word)) + (last === undefined ? "" : ` · ${t("say.letterIs").replace("{n}", last + 1).replace("{l}", word[last].toUpperCase())}`);
+    $("play").hidden = over;
+    $("result").hidden = !over;
+    if (over) {
+      $("resultTitle").textContent = won ? t("end.won").replace("{n}", game.guesses.length) : t("end.lost");
+      $("answer").textContent = word;
+      $("meaning").textContent = meaning(word);
+      const daily = saved.mode === "daily";
+      $("resultNote").hidden = !daily;
+      $("resultNote").textContent = (won && saved.streak.count > 1 ? `${t("end.streak").replace("{n}", saved.streak.count)} · ` : "") + t("end.tomorrow");
+      $("listenBtn").hidden = !("speechSynthesis" in window);
     }
+    $("after").hidden = !over && !saved.book.length;
+    $("book").hidden = !saved.book.length;
+    $("book-title").textContent = t("book.title").replace("{n}", saved.book.length);
+    $("bookList").replaceChildren(...saved.book.map(item => {
+      const line = document.createElement("li"), name = document.createElement("strong"), text = document.createElement("span");
+      name.lang = "en";
+      name.textContent = item;
+      text.textContent = meaning(item);
+      line.append(name, text);
+      return line;
+    }));
+  }
 
-    statsModal.classList.remove('hidden');
-}
-
-/**
- * Share game result
- */
-async function shareResult() {
-    const emojiGrid = generateEmojiGrid();
-    const diffLabel = (DIFFICULTY_TIERS[gameState.difficulty] || DIFFICULTY_TIERS.normal).label;
-    const text = `Word Guess #${getDayNumber()} [${diffLabel}]\n${gameState.guesses.length}/${gameState.attempts}\n\n${emojiGrid}`;
-
+  async function shareResult() {
+    const squares = { right: "🟩", other: "🟡", none: "⬜" };
+    const url = `https://dopabrain.com/word-guess/?lang=${i18n.currentLang}`;
+    const text = `${t("app.title")}\n${game.guesses.map(guess => judge(guess, game.word).map(mark => squares[mark]).join("")).join("\n")}`;
+    const native = async () => { if (!navigator.share) return false; await navigator.share({ title: t("app.title"), text, url }); return true; };
+    const copy = async () => { try { await navigator.clipboard.writeText(`${text}\n${url}`); $("share-status").textContent = t("share.copied"); return true; } catch (_) { return false; } };
     try {
-        if (navigator.share) await navigator.share({ title: 'Word Guess', text });
-        else {
-            await navigator.clipboard.writeText(text);
-            showError(i18n.t('result.copiedToClipboard'));
-        }
-        trackWordGuessStage('word_guess_share');
-    } catch (_) {}
-}
-
-/**
- * Generate emoji grid for sharing
- */
-function generateEmojiGrid() {
-    let grid = '';
-    gameState.guesses.forEach(guess => {
-        const feedback = evaluateGuess(guess);
-        feedback.forEach(status => {
-            if (status === 'correct') grid += '🟩';
-            else if (status === 'present') grid += '🟨';
-            else grid += '⬛';
-        });
-        grid += '\n';
-    });
-    return grid;
-}
-
-/**
- * Get day number for daily puzzle
- */
-function getDayNumber() {
-    const today = new Date();
-    const startDate = new Date(2024, 0, 1);
-    return Math.floor((today - startDate) / (1000 * 60 * 60 * 24)) + 1;
-}
-
-/**
- * Use hint - reveals a random unrevealed letter
- */
-function useHint() {
-    if (gameState.gameOver || gameState.hints <= 0) return;
-
-    // Find positions not yet revealed by hints
-    const revealedPositions = gameState.hintRevealed || [];
-    const allPositions = Array.from({ length: gameState.wordLength }, (_, i) => i);
-    const unrevealed = allPositions.filter(i => !revealedPositions.includes(i));
-
-    if (unrevealed.length === 0) return;
-
-    // Pick a random unrevealed position
-    const pos = unrevealed[Math.floor(Math.random() * unrevealed.length)];
-    const letter = gameState.currentWord[pos];
-
-    if (!gameState.hintRevealed) gameState.hintRevealed = [];
-    gameState.hintRevealed.push(pos);
-
-    hintText.innerHTML = `💡 ${i18n.t('hints.letterAt')} ${pos + 1}: <strong>${letter}</strong>`;
-    hintText.classList.remove('hidden');
-
-    gameState.hints--;
-    if (gameState.hints <= 0) {
-        hintBtn.disabled = true;
-    }
-}
-
-/**
- * Setup keyboard shortcuts
- */
-function setupKeyboardShortcuts() {
-    document.addEventListener('keydown', (e) => {
-        if (gameState.gameOver || !i18n.isInitialized) return;
-
-        const key = e.key.toUpperCase();
-
-        if (/^[A-Z]$/.test(key)) {
-            handleKeyPress(key);
-        } else if (key === 'BACKSPACE') {
-            handleBackspace();
-        } else if (key === 'ENTER') {
-            handleEnter();
-        }
-    });
-}
-
-/**
- * Setup event listeners
- */
-function setupEventListeners() {
-    // Buttons
-    backspaceBtn.addEventListener('click', handleBackspace);
-    enterBtn.addEventListener('click', handleEnter);
-    hintBtn.addEventListener('click', useHint);
-
-    // Mode buttons
-    dailyModeBtn.addEventListener('click', () => {
-        dailyModeBtn.classList.add('active');
-        practiceModeBtn.classList.remove('active');
-        startNewGame('daily');
-    });
-
-    practiceModeBtn.addEventListener('click', () => {
-        practiceModeBtn.classList.add('active');
-        dailyModeBtn.classList.remove('active');
-        startNewGame('practice');
-    });
-
-    // Settings
-    document.getElementById('settings-btn').addEventListener('click', () => {
-        settingsModal.classList.remove('hidden');
-    });
-
-    document.getElementById('close-settings').addEventListener('click', () => {
-        settingsModal.classList.add('hidden');
-    });
-
-    hardModeCheckbox.addEventListener('change', (e) => {
-        gameState.hardMode = e.target.checked;
-        localStorage.setItem('wordguess-hardmode', gameState.hardMode);
-    });
-
-    soundToggle.addEventListener('change', (e) => {
-        gameState.soundEnabled = e.target.checked;
-        localStorage.setItem('wordguess-sound', gameState.soundEnabled);
-    });
-
-    animationsToggle.addEventListener('change', (e) => {
-        gameState.animationsEnabled = e.target.checked;
-        document.body.classList.toggle('no-animations', !e.target.checked);
-        localStorage.setItem('wordguess-animations', gameState.animationsEnabled);
-    });
-
-    // Stats
-    document.getElementById('stats-btn').addEventListener('click', () => {
-        settingsModal.classList.add('hidden');
-        showStatsModal();
-    });
-
-    document.getElementById('close-stats').addEventListener('click', () => {
-        statsModal.classList.add('hidden');
-    });
-
-    document.getElementById('share-btn').addEventListener('click', shareResult);
-
-    // About
-    document.getElementById('about-btn').addEventListener('click', () => {
-        settingsModal.classList.add('hidden');
-        aboutModal.classList.remove('hidden');
-    });
-
-    document.getElementById('close-about').addEventListener('click', () => {
-        aboutModal.classList.add('hidden');
-    });
-
-    // Language
-    document.getElementById('lang-toggle').addEventListener('click', () => {
-        langMenu.classList.toggle('hidden');
-    });
-
-    document.querySelectorAll('.lang-option').forEach(btn => {
-        btn.addEventListener('click', async () => {
-            const lang = btn.dataset.lang;
-            await i18n.setLanguage(lang);
-            langMenu.classList.add('hidden');
-            updateUIText();
-        });
-    });
-
-    // Theme toggle
-    const themeToggle = document.getElementById('theme-toggle');
-    if (themeToggle) {
-        themeToggle.addEventListener('click', () => {
-            const current = document.documentElement.getAttribute('data-theme') || (document.body.classList.contains('light-mode') ? 'light' : 'dark');
-            const next = current === 'light' ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', next);
-            document.body.classList.toggle('light-mode', next === 'light');
-            localStorage.setItem('wordguess-theme', next);
-            const themeIcon = themeToggle.querySelector('.theme-icon');
-            if (themeIcon) {
-                themeIcon.textContent = next === 'light' ? '🌙' : '☀️';
-            }
-        });
-    }
-
-    // Result modal
-    document.getElementById('play-again-btn').addEventListener('click', () => {
-        startNewGame(gameState.mode);
-    });
-
-    document.getElementById('share-result-btn').addEventListener('click', shareResult);
-
-    document.querySelector('.related-grid')?.addEventListener('click', (event) => {
-        if (event.target.closest('.related-card')) trackWordGuessStage('word_guess_related_click');
-    });
-
-    // Close modals on outside click
-    [resultModal, settingsModal, statsModal, aboutModal].forEach(modal => {
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                modal.classList.add('hidden');
-            }
-        });
-    });
-}
-
-/**
- * Update UI text for i18n
- */
-function updateUIText() {
-    i18n.updateUI();
-}
-
-/**
- * Initialize game
- */
-function init() {
-  try {
-    // Load saved settings
-    loadStats();
-    gameState.hardMode = localStorage.getItem('wordguess-hardmode') === 'true';
-    gameState.soundEnabled = localStorage.getItem('wordguess-sound') !== 'false';
-    gameState.animationsEnabled = localStorage.getItem('wordguess-animations') !== 'false';
-
-    // Load saved difficulty
-    const savedDiff = localStorage.getItem('wordguess-difficulty');
-    if (savedDiff && DIFFICULTY_TIERS[savedDiff]) {
-        gameState.difficulty = savedDiff;
-    }
-
-    // Setup difficulty selector buttons
-    document.querySelectorAll('.diff-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.difficulty === gameState.difficulty);
-        btn.addEventListener('click', () => setDifficulty(btn.dataset.difficulty));
-    });
-
-    const theme = localStorage.getItem('wordguess-theme') || 'light';
-    document.documentElement.setAttribute('data-theme', theme);
-    if (theme === 'light') {
-        document.body.classList.add('light-mode');
-    }
-    const themeToggle = document.getElementById('theme-toggle');
-    if (themeToggle) {
-        const themeIcon = themeToggle.querySelector('.theme-icon');
-        if (themeIcon) {
-            themeIcon.textContent = theme === 'light' ? '🌙' : '☀️';
-        }
-    }
-
-    // Update checkboxes
-    hardModeCheckbox.checked = gameState.hardMode;
-    soundToggle.checked = gameState.soundEnabled;
-    animationsToggle.checked = gameState.animationsEnabled;
-
-    // Setup
-    initializeTiles();
-    initializeKeyboard();
-    setupEventListeners();
-    setupKeyboardShortcuts();
-
-    // Honor deployment-relative PWA shortcuts without treating a mode change as play.
-    const initialMode = new URLSearchParams(window.location.search).get('mode') === 'practice' ? 'practice' : 'daily';
-    dailyModeBtn.classList.toggle('active', initialMode === 'daily');
-    practiceModeBtn.classList.toggle('active', initialMode === 'practice');
-    startNewGame(initialMode);
-    trackWordGuessStage('word_guess_view');
-
-    // Update UI text when language changes
-    window.addEventListener('languagechange', updateUIText);
-  } catch(e) {
-    console.error('Init error:', e);
-  } finally {
-    const loader = document.getElementById('app-loader');
-    if (loader) {
-        loader.classList.add('hidden');
-        setTimeout(() => loader.remove(), 300);
+      const done = matchMedia("(pointer: coarse)").matches ? await native() || await copy() : await copy() || await native();
+      if (done) trackWordGuessStage("word_guess_share"); else $("share-status").textContent = t("share.error");
+    } catch (error) {
+      if (error.name !== "AbortError") $("share-status").textContent = t("share.error");
     }
   }
-}
 
-// Start when document is ready
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-} else {
-    init();
-}
+  const themeIcon = () => { $("themeToggle").textContent = root.dataset.theme === "light" ? "🌙" : "☀️"; };
+  try { root.dataset.theme = localStorage.getItem("theme") || root.dataset.theme; } catch (_) { /* storage is off */ }
+  themeIcon();
+  $("themeToggle").addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (_) { /* storage is off */ }
+    themeIcon();
+  });
+  const menu = $("langMenu");
+  const openMenu = show => { menu.hidden = !show; $("langBtn").setAttribute("aria-expanded", String(show)); };
+  $("langBtn").addEventListener("click", () => openMenu(menu.hidden));
+  document.addEventListener("click", event => { if (!event.target.closest(".wg-lang")) openMenu(false); });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !menu.hidden) { openMenu(false); $("langBtn").focus(); return; }
+    if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+    const letter = /^Key([A-Z])$/.exec(event.code)?.[1] || (/^[a-z]$/i.test(event.key) ? event.key : "");
+    if (letter) press(letter.toLowerCase());
+    else if (event.key === "Backspace") press("back");
+    else if (event.key === "Enter" && (typed || !event.target.closest("a, button:not([data-key])"))) { event.preventDefault(); press("enter"); }
+  });
+  async function syncLanguage() {
+    document.querySelectorAll(".related-card").forEach(link => { link.href = `${link.pathname}?lang=${i18n.currentLang}`; });
+    await loadMeanings();
+    render();
+    if (!game.over) say(t("say.colors"));
+  }
+  menu.querySelectorAll("button").forEach(button => button.addEventListener("click", async () => {
+    await i18n.setLanguage(button.dataset.lang);
+    openMenu(false);
+    $("langBtn").focus();
+    syncLanguage();
+  }));
+  $("modes").addEventListener("click", event => { const button = event.target.closest("button"); if (button) open(button.dataset.mode); });
+  $("virtual-keyboard").addEventListener("click", event => { const button = event.target.closest("button"); if (button) press(button.dataset.key); });
+  $("hint-btn").addEventListener("click", hint);
+  $("nextBtn").addEventListener("click", () => { open(saved.mode === "daily" ? "5" : saved.mode); $("modes").scrollIntoView({ block: "nearest" }); });
+  $("shareBtn").addEventListener("click", shareResult);
+  $("listenBtn").addEventListener("click", () => {
+    const voice = new SpeechSynthesisUtterance(game.word);
+    voice.lang = "en-US";
+    voice.rate = 0.85;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(voice);
+  });
+  document.addEventListener("click", event => { if (event.target.closest(".related-card")) trackWordGuessStage("word_guess_related_click"); });
+  window.gameState = { get currentWord() { return game.word; }, get guesses() { return game.guesses; }, get gameOver() { return game.over; }, get mode() { return saved.mode; } };
+
+  i18n.init().then(async () => {
+    await loadMeanings();
+    open(saved.mode);
+    syncLanguage();
+    trackWordGuessStage("word_guess_view");
+  }).finally(() => $("app-loader").remove());
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+})();

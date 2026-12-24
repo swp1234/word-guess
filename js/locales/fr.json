@@ -1,98 +1,67 @@
 {
-  "meta": {
-    "description": "Jeu quotidien de devinette de mots. Devinez le mot de 5 lettres en 6 tentatives et améliorez votre vocabulaire."
-  },
-  "app": {
-    "title": "Word Guess"
-  },
-  "game": {
-    "daily": "Quotidien",
-    "practice": "Pratique",
-    "word": "Mot"
-  },
-  "buttons": {
-    "hint": "Indice",
-    "stats": "Statistiques",
-    "about": "À Propos",
-    "share": "Partager",
-    "playAgain": "Rejouer"
-  },
-  "keyboard": {
-    "backspace": "Retour",
-    "enter": "Entrer"
-  },
-  "settings": {
-    "title": "Paramètres",
-    "hardMode": "Mode Difficile",
-    "hardModeDesc": "Les indices doivent être utilisés (Plus Difficile)",
-    "sound": "Effets Sonores",
-    "animations": "Animations"
-  },
-  "stats": {
-    "title": "Statistiques",
-    "played": "Joué",
-    "wins": "Victoires",
-    "streak": "Série",
-    "maxStreak": "Meilleur",
-    "winRate": "Taux de Victoire",
-    "distribution": "Distribution des Tentatives",
-    "attempts": "Tentatives"
-  },
-  "result": {
-    "won": "Vous Avez Gagné!",
-    "lost": "Fin de Partie",
-    "correct": "est correct!",
-    "answer": "La réponse était",
-    "nextDaily": "Prochaine énigme quotidienne",
-    "copiedToClipboard": "Copié dans le presse-papiers",
-    "score": "Score",
-    "firstGuess": "Premier essai",
-    "totalScore": "Score total",
-    "newBest": "Nouveau record !"
-  },
-  "errors": {
-    "wordTooShort": "Le mot doit avoir 5 lettres",
-    "wordNotInList": "Mot absent de la liste",
-    "hardModeViolation": "Vous devez utiliser les lettres précédemment révélées"
-  },
-  "hints": {
-    "vowel": "Ce mot contient des voyelles",
-    "noVowel": "Ce mot ne contient pas de voyelles",
-    "letterAt": "Position"
-  },
-  "difficulty": {
-    "easy": "Facile",
-    "normal": "Normal",
-    "hard": "Difficile",
-    "expert": "Expert"
-  },
-  "about": {
-    "title": "À Propos de Word Guess",
-    "description": "Word Guess est un jeu quotidien de devinette de mots inspiré par Wordle. Devinez le mot de 5 lettres en 6 tentatives.",
-    "howToPlay": "Comment Jouer",
-    "rule1": "Devinez le mot en 6 tentatives",
-    "rule2": "Chaque tentative doit être un mot valide de 5 lettres",
-    "rule3": "Les carreaux changent de couleur après chaque tentative",
-    "rule4": "Vert: position correcte",
-    "rule5": "Jaune: lettre correcte, mauvaise position",
-    "rule6": "Gris: lettre absente du mot"
-  },
-  "related": {
-    "title": "Plus à explorer",
-    "devQuiz": "Quiz développeur",
-    "typingSpeed": "Vitesse de frappe"
-  },
-  "head": {
-    "title": "Word Guess | DopaBrain",
-    "description": "Jeu quotidien de devinette de mots. Devinez le mot de 5 lettres en 6 tentatives et améliorez votre vocabulaire."
-  },
-  "a11y": {
-    "skip": "Aller au contenu"
-  },
-  "help": {
-    "title": "Comment trouver le mot",
-    "p1": "Saisissez un mot anglais de la longueur affichée. Vert : la lettre est bien placée. Jaune : elle est dans le mot, mais ailleurs. Gris : elle n’y est pas. Facile : 4–5 lettres et 8 essais ; normal : 5–6 et 6 ; difficile : 6–7 et 5 ; expert : 7–8 et 4.",
-    "p2": "Commencez par un mot aux lettres fréquentes comme A, E, R, S et T, puis testez de nouvelles lettres. Déplacez chaque lettre jaune à l’essai suivant au lieu de la répéter au même endroit.",
-    "p3": "Le mode quotidien propose une énigme par jour ; l’entraînement se joue à volonté. Le mode difficile impose les lettres déjà trouvées. Attention aux lettres doubles, faciles à oublier."
-  }
+ "meta": {
+  "title": "Devinez le mot anglais | DopaBrain",
+  "description": "Devinez des mots anglais et gardez-les avec leur traduction."
+ },
+ "app": {
+  "title": "Devinez le mot anglais",
+  "lead": "Si vous bloquez, regardez sa traduction.",
+  "daily": "Mot du jour",
+  "letters": "{n} lettres",
+  "pick": "Choisir un mot"
+ },
+ "say": {
+  "colors": "Vert : bien placée. Jaune : à une autre place. Gris : absente du mot.",
+  "clue": "Traduction",
+  "letter": "Une lettre",
+  "clueIs": "Traduction : {m}",
+  "letterIs": "La lettre {n} est {l}.",
+  "short": "Tapez {n} lettres.",
+  "unknown": "Ce mot n’est pas dans le dictionnaire."
+ },
+ "mark": {
+  "right": "bien placée",
+  "other": "autre place",
+  "none": "absente"
+ },
+ "key": {
+  "enter": "Entrée",
+  "back": "Retour"
+ },
+ "end": {
+  "won": "Trouvé en {n} !",
+  "lost": "Presque ! C’était ce mot.",
+  "next": "Mot suivant",
+  "listen": "Écouter",
+  "tomorrow": "Le mot du jour change demain.",
+  "streak": "{n} jours de suite"
+ },
+ "book": {
+  "title": "Mots trouvés : {n}",
+  "saved": "Vos mots restent dans ce navigateur."
+ },
+ "share": {
+  "button": "Partager",
+  "copied": "Copié !",
+  "error": "Le lien n’a pas été copié. Copiez l’adresse du navigateur."
+ },
+ "related": {
+  "title": "À essayer ensuite",
+  "animal": "Test de Personnalité Animale",
+  "animalLine": "Trouvez votre animal intérieur",
+  "color": "Test de Sensibilité aux Couleurs",
+  "iq": "Test de QI Rapide",
+  "mines": "Démineur"
+ },
+ "help": {
+  "title": "Comment trouver le mot",
+  "p1": "Tapez un mot anglais et appuyez sur Entrée. Aidez-vous des couleurs pour le trouver en six essais. Les mots trouvés sont gardés en bas avec leur traduction.",
+  "p2": "Commencez par un mot aux lettres fréquentes comme A, E, R, S et T, puis testez de nouvelles lettres. Déplacez chaque lettre jaune à l’essai suivant au lieu de la répéter au même endroit."
+ },
+ "ui": {
+  "skip": "Aller au contenu",
+  "theme": "Clair ou sombre",
+  "lang": "Changer de langue",
+  "home": "DopaBrain Accueil"
+ }
 }

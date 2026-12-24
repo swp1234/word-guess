@@ -1,98 +1,67 @@
 {
-  "meta": {
-    "description": "Juego diario de adivinanza de palabras. Adivina la palabra de 5 letras en 6 intentos y mejora tu vocabulario."
-  },
-  "app": {
-    "title": "Word Guess"
-  },
-  "game": {
-    "daily": "Diario",
-    "practice": "Práctica",
-    "word": "Palabra"
-  },
-  "buttons": {
-    "hint": "Pista",
-    "stats": "Estadísticas",
-    "about": "Acerca de",
-    "share": "Compartir",
-    "playAgain": "Jugar de Nuevo"
-  },
-  "keyboard": {
-    "backspace": "Atrás",
-    "enter": "Entrar"
-  },
-  "settings": {
-    "title": "Configuración",
-    "hardMode": "Modo Difícil",
-    "hardModeDesc": "Se deben usar pistas (Más Desafiante)",
-    "sound": "Efectos de Sonido",
-    "animations": "Animaciones"
-  },
-  "stats": {
-    "title": "Estadísticas",
-    "played": "Jugado",
-    "wins": "Victorias",
-    "streak": "Racha",
-    "maxStreak": "Mejor",
-    "winRate": "Tasa de Victoria",
-    "distribution": "Distribución de Intentos",
-    "attempts": "Intentos"
-  },
-  "result": {
-    "won": "¡Ganaste!",
-    "lost": "Fin del Juego",
-    "correct": "¡es correcto!",
-    "answer": "La respuesta fue",
-    "nextDaily": "Próximo rompecabezas diario",
-    "copiedToClipboard": "Copiado al portapapeles",
-    "score": "Puntos",
-    "firstGuess": "Primer intento",
-    "totalScore": "Puntuación total",
-    "newBest": "¡Nuevo récord!"
-  },
-  "errors": {
-    "wordTooShort": "La palabra debe tener 5 letras",
-    "wordNotInList": "Palabra no en lista",
-    "hardModeViolation": "Debes usar letras reveladas anteriormente"
-  },
-  "hints": {
-    "vowel": "Esta palabra tiene vocales",
-    "noVowel": "Esta palabra no tiene vocales",
-    "letterAt": "Posición"
-  },
-  "difficulty": {
-    "easy": "Fácil",
-    "normal": "Normal",
-    "hard": "Difícil",
-    "expert": "Experto"
-  },
-  "about": {
-    "title": "Acerca de Word Guess",
-    "description": "Word Guess es un juego diario de adivinanza de palabras inspirado en Wordle. Adivina la palabra de 5 letras en 6 intentos.",
-    "howToPlay": "Cómo Jugar",
-    "rule1": "Adivina la palabra en 6 intentos",
-    "rule2": "Cada adivinanza debe ser una palabra válida de 5 letras",
-    "rule3": "Los azulejos cambian de color después de cada adivinanza",
-    "rule4": "Verde: posición correcta",
-    "rule5": "Amarillo: letra correcta, posición incorrecta",
-    "rule6": "Gris: letra no en la palabra"
-  },
-  "related": {
-    "title": "Más por explorar",
-    "devQuiz": "Quiz de desarrollo",
-    "typingSpeed": "Velocidad de escritura"
-  },
-  "head": {
-    "title": "Word Guess | DopaBrain",
-    "description": "Juego diario de adivinanza de palabras. Adivina la palabra de 5 letras en 6 intentos y mejora tu vocabulario."
-  },
-  "a11y": {
-    "skip": "Saltar al contenido"
-  },
-  "help": {
-    "title": "Cómo acertar la palabra",
-    "p1": "Escribe una palabra inglesa de la longitud indicada. Verde: la letra está en su sitio. Amarillo: está en la palabra, pero en otro lugar. Gris: no está. Fácil usa 4–5 letras y 8 intentos; normal, 5–6 y 6; difícil, 6–7 y 5; experto, 7–8 y 4.",
-    "p2": "Empieza con una palabra de letras comunes como A, E, R, S y T, y sigue con otra que pruebe letras nuevas. Cambia de sitio cada letra amarilla en el siguiente intento en vez de repetirla.",
-    "p3": "El modo diario ofrece un reto al día; en práctica juegas cuanto quieras. El modo difícil obliga a usar las letras ya descubiertas. Atención a las letras repetidas: es fácil pasarlas por alto."
-  }
+ "meta": {
+  "title": "Adivina la palabra en inglés | DopaBrain",
+  "description": "Adivina palabras en inglés y guárdalas con su significado."
+ },
+ "app": {
+  "title": "Adivina la palabra en inglés",
+  "lead": "Si te atascas, mira qué significa.",
+  "daily": "Palabra del día",
+  "letters": "{n} letras",
+  "pick": "Elegir palabra"
+ },
+ "say": {
+  "colors": "Verde: está en su sitio. Amarillo: va en otro sitio. Gris: no está en la palabra.",
+  "clue": "Ver significado",
+  "letter": "Ver una letra",
+  "clueIs": "Significa: {m}",
+  "letterIs": "La letra {n} es {l}.",
+  "short": "Escribe {n} letras.",
+  "unknown": "Esa palabra no está en el diccionario."
+ },
+ "mark": {
+  "right": "en su sitio",
+  "other": "en otro sitio",
+  "none": "no está"
+ },
+ "key": {
+  "enter": "Enter",
+  "back": "Atrás"
+ },
+ "end": {
+  "won": "¡La sacaste en {n}!",
+  "lost": "¡Casi! La palabra era esta.",
+  "next": "Otra palabra",
+  "listen": "Escuchar",
+  "tomorrow": "La palabra del día cambia mañana.",
+  "streak": "{n} días seguidos"
+ },
+ "book": {
+  "title": "Palabras encontradas: {n}",
+  "saved": "Tus palabras se quedan en este navegador."
+ },
+ "share": {
+  "button": "Compartir",
+  "copied": "¡Copiado!",
+  "error": "No se copió el enlace. Copia la dirección del navegador."
+ },
+ "related": {
+  "title": "Prueba esto después",
+  "animal": "Test de Personalidad Animal",
+  "animalLine": "Encuentra tu animal interior",
+  "color": "Test de Sensibilidad al Color",
+  "iq": "Prueba de IQ Rápida",
+  "mines": "Buscaminas"
+ },
+ "help": {
+  "title": "Cómo acertar la palabra",
+  "p1": "Escribe una palabra en inglés y pulsa Enter. Fíjate en los colores y acierta en seis intentos. Las palabras que encuentres se guardan abajo con su significado.",
+  "p2": "Empieza con una palabra de letras comunes como A, E, R, S y T, y sigue con otra que pruebe letras nuevas. Cambia de sitio cada letra amarilla en el siguiente intento en vez de repetirla."
+ },
+ "ui": {
+  "skip": "Saltar al contenido",
+  "theme": "Cambiar entre claro y oscuro",
+  "lang": "Cambiar idioma",
+  "home": "DopaBrain Inicio"
+ }
 }

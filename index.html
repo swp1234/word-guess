@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0f0f23">
-    <meta name="description" data-i18n="head.description" content="Daily word puzzle game in 6 attempts. Guess the 5-letter word and improve your vocabulary.">
-    <meta name="dateModified" content="2026-09-05">
-    <meta property="og:title" content="Word Guess - Free Daily 5-Letter Word Puzzle | DopaBrain">
-    <meta property="og:description" data-i18n="meta.description" content="Daily word puzzle game in 6 attempts. Guess the 5-letter word and improve your vocabulary.">
+    <meta name="theme-color" content="#F7E3B0">
+    <meta name="description" content="Guess the English word in six tries, with a clue in your own language when you need one. Free daily word puzzle.">
+    <meta name="dateModified" content="2026-12-25">
+    <meta property="og:title" content="Word Guess - Daily English Word Puzzle With Clues | DopaBrain">
+    <meta property="og:description" content="Guess the English word in six tries, with a clue in your own language when you need one. Free daily word puzzle.">
     <meta property="og:image" content="https://dopabrain.com/portal/img/og/word-guess.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -18,15 +18,15 @@
 <link rel="alternate" hreflang="x-default" href="https://dopabrain.com/word-guess/">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Word Guess - Free Daily Word Puzzle">
-    <meta name="twitter:description" data-i18n="meta.description" content="Daily word puzzle game in 6 attempts. Guess the 5-letter word and improve your vocabulary.">
+    <meta name="twitter:description" content="Guess the English word in six tries, with a clue in your own language when you need one. Free daily word puzzle.">
     <meta name="twitter:image" content="https://dopabrain.com/portal/img/og/word-guess.png">
 
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "VideoGame",
-        "name": "Word Guess - Free Daily 5-Letter Word Puzzle",
-        "description": "Guess the 5-letter word in 6 attempts. Daily word puzzle with color-coded hints. Free online Wordle-style game!",
+        "name": "Word Guess - Daily English Word Puzzle With Clues",
+        "description": "Guess the English word in six tries, with a clue in your own language when you need one. Free daily word puzzle.",
         "url": "https://dopabrain.com/word-guess/",
         "image": "https://dopabrain.com/word-guess/icon-512.svg",
         "genre": "Puzzle",
@@ -37,7 +37,7 @@
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
         "author": { "@type": "Organization", "name": "DopaBrain", "url": "https://dopabrain.com" },
         "publisher": { "@type": "Organization", "name": "DopaBrain", "url": "https://dopabrain.com" },
-        "featureList": "Daily word puzzles, color-coded hints, keyboard input, score sharing, 12 languages"
+        "featureList": "Daily word, 4 to 6 letters, clues in 12 languages, spoken words, word collection"
     }
     </script>
     <script type="application/ld+json">
@@ -55,256 +55,94 @@
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/svg+xml" href="icon-192.svg">
     <link rel="apple-touch-icon" href="icon-192.svg">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261225">
 
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-J8GSWM40TV"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-J8GSWM40TV');</script>
 
-    <title data-i18n="head.title">Word Guess - Free Daily 5-Letter Word Puzzle | DopaBrain</title>
+    <title>Word Guess - Daily English Word Puzzle With Clues | DopaBrain</title>
   <link rel="stylesheet" id="dopabrain-theme-d-css" href="/portal/css/theme-d.css?v=20261223c">
   <link rel="stylesheet" id="dopabrain-domains-css" href="/portal/css/domains.css?v=20261224">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@700&family=Jua&family=Nanum+Myeongjo:wght@800&family=Gowun+Dodum&display=swap" media="print" onload="this.media='all'">
-<style>.db-help{max-width:640px;margin:32px auto;padding:0 16px;text-align:left;line-height:1.7;font-size:15px;color:inherit}.db-help h2{font-size:18px;line-height:1.4;margin:0 0 8px;color:inherit}.db-help p{margin:0 0 12px;color:inherit}</style>
 </head>
-<body data-ad-serving="suspended-invalid-traffic-2026-09-03">
-    <div class="app-loader" id="app-loader">
-        <div class="loader-spinner"></div>
-    </div>
-
-    <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Skip to content</a>
-
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="navbar-content">
-            <div class="dx-stage dx-mini" aria-hidden="true"><img class="dx-char" src="/portal/img/domains/brain/word-guess.svg" alt="" width="240" height="180"></div>
-            <h1 data-i18n="app.title" class="logo">Word Guess</h1>
-            <div class="nav-controls">
-                <button id="theme-toggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">
-                    <span class="theme-icon">🌙</span>
-                </button>
-                <button id="lang-toggle" class="icon-btn lang-toggle-btn" title="Language" aria-label="Language">
-                    🌐
-                </button>
-                <button id="settings-btn" class="icon-btn" title="Settings" aria-label="Settings">
-                    ⚙️
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Language Menu -->
-    <div id="lang-menu" class="lang-menu hidden">
-        <button class="lang-option" data-lang="ko">🇰🇷 한국어</button>
-        <button class="lang-option" data-lang="en">🇺🇸 English</button>
-        <button class="lang-option" data-lang="ja">🇯🇵 日本語</button>
-        <button class="lang-option" data-lang="zh">🇨🇳 中文</button>
-        <button class="lang-option" data-lang="es">🇪🇸 Español</button>
-        <button class="lang-option" data-lang="pt">🇧🇷 Português</button>
-        <button class="lang-option" data-lang="id">🇮🇩 Indonesia</button>
-        <button class="lang-option" data-lang="tr">🇹🇷 Türkçe</button>
-        <button class="lang-option" data-lang="de">🇩🇪 Deutsch</button>
-        <button class="lang-option" data-lang="fr">🇫🇷 Français</button>
-        <button class="lang-option" data-lang="hi">🇮🇳 हिन्दी</button>
-        <button class="lang-option" data-lang="ru">🇷🇺 Русский</button>
-    </div>
-
-    <!-- Settings Modal -->
-    <div id="settings-modal" class="modal hidden">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 data-i18n="settings.title">Settings</h2>
-                <button class="close-btn" id="close-settings">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="setting-item">
-                    <label>
-                        <input type="checkbox" id="hard-mode" class="setting-checkbox">
-                        <span data-i18n="settings.hardMode">Hard Mode</span>
-                    </label>
-                    <p data-i18n="settings.hardModeDesc" class="setting-desc">Hints must be used (More Challenging)</p>
-                </div>
-                <div class="setting-item">
-                    <label>
-                        <input type="checkbox" id="sound-toggle" class="setting-checkbox" checked>
-                        <span data-i18n="settings.sound">Sound Effects</span>
-                    </label>
-                </div>
-                <div class="setting-item">
-                    <label>
-                        <input type="checkbox" id="animations-toggle" class="setting-checkbox" checked>
-                        <span data-i18n="settings.animations">Animations</span>
-                    </label>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button id="stats-btn" class="btn btn-secondary" data-i18n="buttons.stats">Statistics</button>
-                <button id="about-btn" class="btn btn-secondary" data-i18n="buttons.about">About</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Statistics Modal -->
-    <div id="stats-modal" class="modal hidden">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 data-i18n="stats.title">Statistics</h2>
-                <button class="close-btn" id="close-stats">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="stats-grid">
-                    <div class="stat-box">
-                        <div class="stat-value" id="stat-played">0</div>
-                        <div class="stat-label" data-i18n="stats.played">Played</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-value" id="stat-wins">0</div>
-                        <div class="stat-label" data-i18n="stats.wins">Wins</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-value" id="stat-streak">0</div>
-                        <div class="stat-label" data-i18n="stats.streak">Streak</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-value" id="stat-maxstreak">0</div>
-                        <div class="stat-label" data-i18n="stats.maxStreak">Best</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-value" id="stat-winrate">0%</div>
-                        <div class="stat-label" data-i18n="stats.winRate">Win Rate</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-value" id="stat-totalscore">0</div>
-                        <div class="stat-label" data-i18n="result.score">Score</div>
-                    </div>
-                </div>
-                <div class="guess-distribution">
-                    <h3 data-i18n="stats.distribution">Guess Distribution</h3>
-                    <div id="distribution-chart" class="distribution-chart"></div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button id="share-btn" class="btn btn-primary" data-i18n="buttons.share">Share</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- About Modal -->
-    <div id="about-modal" class="modal hidden">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 data-i18n="about.title">About Word Guess</h2>
-                <button class="close-btn" id="close-about">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="about-content">
-                    <p data-i18n="about.description">Word Guess is a daily word puzzle game inspired by Wordle. Guess the 5-letter word in 6 attempts and improve your vocabulary.</p>
-                    <h3 data-i18n="about.howToPlay">How to Play</h3>
-                    <ul>
-                        <li><span data-i18n="about.rule1">Guess the word in 6 attempts</span></li>
-                        <li><span data-i18n="about.rule2">Each guess must be a valid 5-letter word</span></li>
-                        <li><span data-i18n="about.rule3">Tiles change color after each guess</span></li>
-                        <li><span data-i18n="about.rule4">Green: correct position</span></li>
-                        <li><span data-i18n="about.rule5">Yellow: correct letter, wrong position</span></li>
-                        <li><span data-i18n="about.rule6">Gray: letter not in word</span></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Result Modal -->
-    <div id="result-modal" class="modal hidden">
-        <div class="modal-content result-modal">
-            <div class="result-content">
-                <h2 id="result-title" data-i18n="result.won">You Won!</h2>
-                <p id="result-message" data-i18n="result.nextDaily">Next daily puzzle: <span id="next-time"></span></p>
-                <div id="result-stats" class="result-stats"></div>
-            </div>
-            <div class="modal-footer">
-                <button id="play-again-btn" class="btn btn-primary" data-i18n="buttons.playAgain">Play Again</button>
-                <button id="share-result-btn" class="btn btn-secondary" data-i18n="buttons.share">Share</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Main Game Container -->
-    <main id="main-content" class="game-container">
-        <!-- Mode Toggle -->
-        <div class="mode-toggle">
-            <button id="daily-mode-btn" class="mode-btn active" data-i18n="game.daily">Daily</button>
-            <button id="practice-mode-btn" class="mode-btn" data-i18n="game.practice">Practice</button>
-        </div>
-
-        <!-- Difficulty Selector -->
-        <div class="difficulty-selector">
-            <button class="diff-btn diff-easy" data-difficulty="easy" data-i18n="difficulty.easy">Easy</button>
-            <button class="diff-btn diff-normal active" data-difficulty="normal" data-i18n="difficulty.normal">Normal</button>
-            <button class="diff-btn diff-hard" data-difficulty="hard" data-i18n="difficulty.hard">Hard</button>
-            <button class="diff-btn diff-expert" data-difficulty="expert" data-i18n="difficulty.expert">Expert</button>
-        </div>
-
-        <!-- Game Info -->
-        <div class="game-info">
-            <span id="difficulty-badge" class="difficulty-badge difficulty-normal" data-i18n="difficulty.normal">Normal</span>
-            <div id="daily-counter" class="daily-counter hidden">
-                <span data-i18n="game.word">Word</span>: <span id="daily-number">1</span>/365
-                <span id="timer" class="timer"></span>
-            </div>
-        </div>
-
-        <!-- Game Board -->
-        <div class="game-board">
-            <div id="tiles-container" class="tiles-container">
-                <!-- Tiles will be generated here -->
-            </div>
-        </div>
-
-        <!-- Keyboard -->
-        <div class="keyboard-container">
-            <div id="virtual-keyboard" class="virtual-keyboard">
-                <!-- Virtual keyboard will be generated here -->
-            </div>
-            <div class="keyboard-buttons">
-                <button id="backspace-btn" class="key-btn special-key" aria-label="Backspace">
-                    <span>← </span><span data-i18n="keyboard.backspace">Back</span>
-                </button>
-                <button id="enter-btn" class="key-btn special-key" aria-label="Enter">
-                    <span data-i18n="keyboard.enter">Enter</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Hint System -->
-        <div id="hint-container" class="hint-container">
-            <button id="hint-btn" class="btn btn-secondary hint-btn" data-i18n="buttons.hint">Hint</button>
-            <div id="hint-text" class="hint-text hidden"></div>
-        </div>
-
-        <!-- Error Message -->
-        <div id="error-message" class="error-message hidden"></div>
-    </main><section class="db-help" aria-labelledby="help-title"><h2 id="help-title" data-i18n="help.title">How to solve the word</h2><p data-i18n="help.p1">Type an English word of the length shown. Green means the letter is in the right place, yellow means it is in the word but somewhere else, and gray means it is not in the word. Easy uses 4–5 letters and 8 tries, Normal 5–6 and 6, Hard 6–7 and 5, Expert 7–8 and 4.</p><p data-i18n="help.p2">Open with a word that uses common letters such as A, E, R, S and T, then follow with one that tests new letters. Move every yellow letter to a different spot on the next guess instead of repeating it.</p><p data-i18n="help.p3">Daily gives you one puzzle a day; Practice lets you play as often as you like. Hard Mode makes you use the letters you have already found. Watch for repeated letters, which are easy to miss.</p></section>
-
-
-    <!-- Service Worker Registration -->
-    <script>
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed:', err));
-        }
-    </script>
-
-    <!-- App Scripts -->
-    <script src="js/i18n.js"></script>
-    <script src="js/word-list.js"></script>
-    <script src="/portal/js/haptic.js"></script>
-    <script src="js/app.js"></script>
-    <div class="related-tests" style="max-width:420px;margin:20px auto;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);">
-      <h3 data-i18n="related.title" style="font-size:16px;color:#a0a0b8;margin-bottom:12px;text-align:center;">More to Explore</h3>
-      <div class="related-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-        <a href="/dev-quiz/" class="related-card" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-decoration:none;color:#fff;"><span style="font-size:28px;">💻</span><span data-i18n="related.devQuiz" style="font-size:12px;font-weight:600;color:#a0a0b8;">Dev Quiz</span></a>
-        <a href="/typing-speed/" class="related-card" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-decoration:none;color:#fff;"><span style="font-size:28px;">⌨️</span><span data-i18n="related.typingSpeed" style="font-size:12px;font-weight:600;color:#a0a0b8;">Typing Speed</span></a>
+<body data-word-guess-contract="2026-12-25" data-ad-serving="suspended-invalid-traffic-2026-09-03">
+  <a class="skip-link" href="#main-content" data-i18n="ui.skip">Skip to content</a>
+  <div id="app-loader" aria-hidden="true"></div>
+  <header class="wg-bar">
+    <a class="wg-brand" href="/portal/">DopaBrain</a>
+    <button id="themeToggle" class="wg-round" type="button" data-i18n-aria-label="ui.theme" aria-label="Switch light or dark">🌙</button>
+    <div class="wg-lang">
+      <button id="langBtn" class="wg-round" type="button" data-i18n-aria-label="ui.lang" aria-label="Change language" aria-expanded="false" aria-controls="langMenu">🌐</button>
+      <div id="langMenu" class="wg-menu" hidden>
+        <button type="button" data-lang="ko">한국어</button>
+        <button type="button" data-lang="en">English</button>
+        <button type="button" data-lang="zh">中文</button>
+        <button type="button" data-lang="hi">हिन्दी</button>
+        <button type="button" data-lang="ru">Русский</button>
+        <button type="button" data-lang="ja">日本語</button>
+        <button type="button" data-lang="es">Español</button>
+        <button type="button" data-lang="pt">Português</button>
+        <button type="button" data-lang="id">Indonesia</button>
+        <button type="button" data-lang="tr">Türkçe</button>
+        <button type="button" data-lang="de">Deutsch</button>
+        <button type="button" data-lang="fr">Français</button>
       </div>
     </div>
-<script src="/portal/js/app-head.js" defer></script>
+  </header>
+
+  <main id="main-content" class="wg-main" tabindex="-1">
+    <div class="wg-head"><h1 data-i18n="app.title">Word Guess</h1><p data-i18n="app.lead">If you get stuck, ask for a clue.</p></div>
+    <div id="modes" class="wg-modes" role="group" data-i18n-aria-label="app.pick" aria-label="Choose a word">
+      <button type="button" data-mode="daily" data-i18n="app.daily">Word of the day</button>
+      <button type="button" data-mode="4"></button>
+      <button type="button" data-mode="5"></button>
+      <button type="button" data-mode="6"></button>
+    </div>
+    <div id="board" class="wg-board"></div>
+    <p id="say" class="wg-say" role="status"></p>
+    <p id="clue" class="wg-clue" role="status" hidden></p>
+    <div id="play">
+      <button id="hint-btn" class="wg-hint" type="button"></button>
+      <div id="virtual-keyboard" class="wg-keys"></div>
+    </div>
+    <section id="result" class="wg-result" aria-live="polite" hidden>
+      <h2 id="resultTitle"></h2>
+      <p class="wg-answer"><strong id="answer" lang="en"></strong> <span id="meaning"></span></p>
+      <p id="resultNote"></p>
+      <div class="wg-actions">
+        <button id="nextBtn" class="wg-btn" type="button" data-i18n="end.next">Next word</button>
+        <button id="listenBtn" class="wg-btn soft" type="button" data-i18n="end.listen">Hear it</button>
+        <button id="shareBtn" class="wg-btn soft" type="button" data-i18n="share.button">Share</button>
+      </div>
+      <p id="share-status" role="status"></p>
+    </section>
+
+    <section id="book" class="wg-book" aria-labelledby="book-title" hidden>
+      <h2 id="book-title"></h2>
+      <ul id="bookList"></ul>
+      <p class="wg-small" data-i18n="book.saved">Your words stay in this browser.</p>
+    </section>
+
+    <nav id="after" class="wg-next" aria-labelledby="next-title" hidden>
+      <h2 id="next-title" data-i18n="related.title">Try one of these next</h2>
+      <a href="/animal-personality/" class="related-card wg-first"><img src="/portal/img/domains/persona/animal-personality.svg" alt="" width="240" height="180" loading="lazy"><span><strong data-i18n="related.animal">Animal Personality Test</strong><span data-i18n="related.animalLine">Find your inner animal</span></span></a>
+      <div class="wg-grid">
+        <a href="/color-blindness/" class="related-card"><img src="/portal/img/domains/brain/color-blindness.svg" alt="" width="240" height="180" loading="lazy"><strong data-i18n="related.color">Color Sensitivity Test</strong></a>
+        <a href="/iq-test/" class="related-card"><img src="/portal/img/domains/brain/iq-test.svg" alt="" width="240" height="180" loading="lazy"><strong data-i18n="related.iq">Quick IQ Test</strong></a>
+        <a href="/minesweeper/" class="related-card"><img src="/portal/img/domains/brain/minesweeper.svg" alt="" width="240" height="180" loading="lazy"><strong data-i18n="related.mines">Minesweeper</strong></a>
+      </div>
+    </nav>
+
+    <section class="wg-about" aria-labelledby="help-title">
+      <h2 id="help-title" data-i18n="help.title">How to solve the word</h2>
+      <p data-i18n="help.p1">Type an English word and press Enter. Use the colors to find the word within six tries. Each word you find is kept below with its clue.</p>
+      <p data-i18n="help.p2">Open with a word that uses common letters such as A, E, R, S and T, then follow with one that tests new letters. Move every yellow letter to a different spot on the next guess instead of repeating it.</p>
+    </section>
+  </main>
+  <footer class="wg-foot"><a href="/portal/" data-i18n="ui.home">DopaBrain Home</a></footer>
+  <script src="js/i18n.js?v=20261225"></script>
+  <script src="js/words.js?v=20261225"></script>
+  <script src="js/app.js?v=20261225"></script>
 </body>
 </html>
