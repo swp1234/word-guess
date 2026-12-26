@@ -1,11 +1,11 @@
-const CACHE_NAME = 'word-guess-v12-daily';
+const CACHE_NAME = 'word-guess-v13-copy';
 const SCOPE = '/word-guess/';
 const ASSETS = [
   SCOPE,
   SCOPE + 'css/style.css?v=20261225',
   SCOPE + 'js/i18n.js?v=20261225',
   SCOPE + 'js/words.js?v=20261225',
-  SCOPE + 'js/app.js?v=20261225b',
+  SCOPE + 'js/app.js?v=20261227c',
   SCOPE + 'manifest.json',
   SCOPE + 'icon-192.svg'
 ];

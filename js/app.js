@@ -218,7 +218,7 @@
     const url = `https://dopabrain.com/word-guess/?lang=${i18n.currentLang}`;
     const text = `${t("app.title")}\n${game.guesses.map(guess => judge(guess, game.word).map(mark => squares[mark]).join("")).join("\n")}`;
     const native = async () => { if (!navigator.share) return false; await navigator.share({ title: t("app.title"), text, url }); return true; };
-    const copy = async () => { try { await navigator.clipboard.writeText(`${text}\n${url}`); $("share-status").textContent = t("share.copied"); return true; } catch (_) { return false; } };
+    const copy = async () => { if (!await SaveShare.copy(`${text}\n${url}`)) throw new DOMException("", "AbortError"); $("share-status").textContent = t("share.copied"); return true; };
     try {
       const done = matchMedia("(pointer: coarse)").matches ? await native() || await copy() : await copy() || await native();
       if (done) trackWordGuessStage("word_guess_share"); else $("share-status").textContent = t("share.error");
